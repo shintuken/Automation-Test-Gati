@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+reports/
+.auth/
+.env
+.otp-code.txt
+.last-registered.json

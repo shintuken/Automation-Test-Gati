@@ -1,0 +1,74 @@
+{
+    "title": "Logout",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2122,
+            "height": 1012,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://gati.vn/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://gati.vn/",
+                    "title": "Gati Games"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "div.group\\/sidebar-wrapper div > span"
+                ],
+                [
+                    "xpath//html/body/div[2]/header/div[2]/div/div/span"
+                ],
+                [
+                    "pierce/div.group\\/sidebar-wrapper div > span"
+                ]
+            ],
+            "offsetY": 17.99305534362793,
+            "offsetX": 15.7777099609375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Đăng xuất"
+                ],
+                [
+                    "#sidebar-logout"
+                ],
+                [
+                    "xpath///*[@id=\"sidebar-logout\"]"
+                ],
+                [
+                    "pierce/#sidebar-logout"
+                ]
+            ],
+            "offsetY": 33.9930419921875,
+            "offsetX": 149.77777099609375,
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://gati.vn/",
+                    "title": ""
+                }
+            ]
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "Alt"
+        }
+    ]
+}

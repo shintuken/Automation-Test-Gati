@@ -1,0 +1,147 @@
+{
+    "title": "Recording 9/12/2026 at 10:13:28",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2122,
+            "height": 1011,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://gati.vn/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://gati.vn/",
+                    "title": "Gati Games"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Nạp game"
+                ],
+                [
+                    "a:nth-of-type(2)"
+                ],
+                [
+                    "xpath//html/body/div[2]/header/div[1]/nav/a[2]"
+                ],
+                [
+                    "pierce/a:nth-of-type(2)"
+                ]
+            ],
+            "offsetY": 22.7173752784729,
+            "offsetX": 46.252655029296875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Tam Quốc Phản Công"
+                ],
+                [
+                    "div:nth-of-type(1) > button > div > div > img"
+                ],
+                [
+                    "xpath//html/body/main/div[1]/div[2]/div/div/div[3]/div/div[1]/button/div/div/img"
+                ],
+                [
+                    "pierce/div:nth-of-type(1) > button > div > div > img"
+                ]
+            ],
+            "offsetY": 225.29556274414062,
+            "offsetX": 194.45874786376953
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Kiếm Vũ Phong Vân"
+                ],
+                [
+                    "div:nth-of-type(2) > button > div > div > img"
+                ],
+                [
+                    "xpath//html/body/main/div[1]/div[2]/div/div/div[3]/div/div[2]/button/div/div/img"
+                ],
+                [
+                    "pierce/div:nth-of-type(2) > button > div > div > img"
+                ]
+            ],
+            "offsetY": 148.29598999023438,
+            "offsetX": 213.025146484375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Đóng trang nạp game"
+                ],
+                [
+                    "#radix-_r_0_ button"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_0_\"]/div[1]/button"
+                ],
+                [
+                    "pierce/#radix-_r_0_ button"
+                ]
+            ],
+            "offsetY": 12.55555534362793,
+            "offsetX": 33.65625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Thần Ma Tu Tiên"
+                ],
+                [
+                    "div:nth-of-type(3) > button > div > div > img"
+                ],
+                [
+                    "xpath//html/body/main/div[1]/div[2]/div/div/div[3]/div/div[3]/button/div/div/img"
+                ],
+                [
+                    "pierce/div:nth-of-type(3) > button > div > div > img"
+                ]
+            ],
+            "offsetY": 173.29556274414062,
+            "offsetX": 160.57330322265625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#radix-_r_0_ svg"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_0_\"]/div[1]/button/svg"
+                ],
+                [
+                    "pierce/#radix-_r_0_ svg"
+                ]
+            ],
+            "offsetY": 12.569442749023438,
+            "offsetX": 2.669921875
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "Alt"
+        }
+    ]
+}

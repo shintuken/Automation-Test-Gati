@@ -1,0 +1,7 @@
+﻿﻿Ngày test,Giờ chạy,Mã TC,Nhóm tính năng,Tên kiểm tra,Trạng thái,Thời gian (giây),Mã HTTP lỗi,Chi tiết ghi chú
+2026-12-09,08:30:00,TC-01,Trang chủ,Tải trang gati.vn và kiểm tra không lỗi JS,PASS,1.8,,HTTP 200 - 0 lỗi console
+2026-12-09,08:30:02,TC-02,Đăng ký (Popup),Mở popup Đăng ký và nhập SĐT test + OTP,PASS,9.2,,Xác thực OTP thành công và tạo user OK
+2026-12-09,08:30:11,TC-03,Đăng nhập (Popup),Đăng nhập tài khoản test và kiểm tra số dư,PASS,3.1,,Hiển thị đúng tên user và ví
+2026-12-09,08:30:15,TC-04,Trang Nạp tiền,Mở trang Nạp và kiểm tra danh sách kênh nạp,FAIL,8.5,502,API /api/payment/banks lỗi 502 Bad Gateway
+2026-12-09,08:30:24,TC-05,Sảnh game,Mở thử 1 sảnh game và kiểm tra không trắng màn hình,PASS,4.2,,Tải game bình thường
+2026-12-09,08:30:28,TC-06,Hỗ trợ / CSKH,Bấm nút Livechat / Telegram CSKH,PASS,1.6,,Mở cửa sổ hỗ trợ OK

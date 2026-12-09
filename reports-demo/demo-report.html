@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gati Daily QA Report — 2026-12-09 (DEMO)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --pass: #10b981;
+      --pass-bg: rgba(16, 185, 129, 0.14);
+      --fail: #ef4444;
+      --fail-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .demo-tag {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 13px; color: var(--muted); }
+    .kpi .value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+    .kpi.pass .value { color: var(--pass); }
+    .kpi.fail .value { color: var(--fail); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .card-title {
+      padding: 14px 18px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .error-box {
+      background: #0b1220;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: #fca5a5;
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+    .shot-placeholder {
+      margin-top: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Báo Cáo Kiểm Thử Hằng Ngày — Cổng Game Gati</h1>
+        <div class="meta">
+          Ngày chạy: 2026-12-09 08:30 (GMT+7) &bull; Môi trường: Production (gati.vn) &bull; Trình duyệt: Chromium
+        </div>
+      </div>
+      <div class="demo-tag">MẪU DEMO (Số liệu giả lập)</div>
+    </div>
+
+    <div class="grid">
+      <div class="kpi">
+        <div class="label">Tổng số Test Case</div>
+        <div class="value">6</div>
+      </div>
+      <div class="kpi pass">
+        <div class="label">Đạt (PASS)</div>
+        <div class="value">5</div>
+      </div>
+      <div class="kpi fail">
+        <div class="label">Lỗi (FAIL)</div>
+        <div class="value">1</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Tổng thời gian chạy</div>
+        <div class="value">28.4s</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Chi tiết kết quả theo từng tính năng</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 90px;">Mã TC</th>
+            <th style="width: 150px;">Nhóm tính năng</th>
+            <th>Mô tả kiểm tra</th>
+            <th style="width: 100px;">Trạng thái</th>
+            <th style="width: 90px;">Thời gian</th>
+            <th>Ghi chú kỹ thuật</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TC-01</strong></td>
+            <td>Trang chủ</td>
+            <td>Tải trang gati.vn, kiểm tra banner, danh sách game, không lỗi console/HTTP 5xx</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.8s</td>
+            <td>HTTP 200, 0 lỗi JS console</td>
+          </tr>
+          <tr>
+            <td><strong>TC-02</strong></td>
+            <td>Đăng ký (Popup)</td>
+            <td>Mở popup Đăng ký, nhập SĐT test + xác thực OTP, tạo tài khoản thành công</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>9.2s</td>
+            <td>OTP nhập lúc 08:30:14, chuyển vào sảnh OK</td>
+          </tr>
+          <tr>
+            <td><strong>TC-03</strong></td>
+            <td>Đăng nhập (Popup)</td>
+            <td>Mở popup Đăng nhập bằng tài khoản test, kiểm tra hiển thị tên user &amp; số dư</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>3.1s</td>
+            <td>Token hợp lệ, hiển thị avatar &amp; ví</td>
+          </tr>
+          <tr>
+            <td><strong>TC-04</strong></td>
+            <td>Trang Nạp tiền</td>
+            <td>Mở trang Nạp, kiểm tra danh sách kênh nạp (Ngân hàng / Ví / Thẻ) tải đầy đủ</td>
+            <td><span class="badge badge-fail">FAIL</span></td>
+            <td>8.5s</td>
+            <td>API <code>/api/payment/channels</code> trả mã 502 Bad Gateway (chỉ có kênh Thẻ, thiếu Ngân hàng)</td>
+          </tr>
+          <tr>
+            <td><strong>TC-05</strong></td>
+            <td>Vào sảnh game</td>
+            <td>Click mở thử 1 sảnh game bất kỳ, kiểm tra không bị màn hình trắng</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>4.2s</td>
+            <td>Tải iframe/canvas bình thường</td>
+          </tr>
+          <tr>
+            <td><strong>TC-06</strong></td>
+            <td>Hỗ trợ / CSKH</td>
+            <td>Kiểm tra nút Livechat / Telegram CSKH có bấm mở được</td>
+            <td><span class="badge badge-pass">PASS</span></td>
+            <td>1.6s</td>
+            <td>Mở widget CSKH thành công</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Chi tiết lỗi để gửi Dev xử lý (TC-04)</div>
+      <div style="padding: 16px;">
+        <div><strong>Bước lỗi:</strong> Sau khi mở tab Nạp tiền &rarr; chọn phương thức Chuyển khoản ngân hàng</div>
+        <div class="error-box">[Network Error] GET https://gati.vn/api/payment/banks &rarr; Status 502 Bad Gateway (1240ms)
+[Assertion Failed] Expected bank list selector ".bank-item" count &gt; 0, received 0</div>
+        <div class="shot-placeholder">
+          [Trong báo cáo thật: Ảnh chụp màn hình &amp; link Video quay lại đúng thời điểm lỗi sẽ được nhúng trực tiếp tại đây]
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

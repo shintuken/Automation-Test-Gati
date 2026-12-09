@@ -1,0 +1,219 @@
+{
+    "title": "Login from Banner",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2122,
+            "height": 1011,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://gati.vn/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://gati.vn/",
+                    "title": "Gati Games"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "div.swiper-slide-visible div.z-1"
+                ],
+                [
+                    "xpath///*[@id=\"swiper-wrapper-d4804ed675154ab6\"]/div[3]/div/div[1]"
+                ],
+                [
+                    "pierce/div.swiper-slide-visible div.z-1"
+                ]
+            ],
+            "offsetY": 367.5590286254883,
+            "offsetX": 1080.0067816842347
+        },
+        {
+            "type": "click",
+            "target": "https://gati.vn/",
+            "selectors": [
+                [
+                    "#radix-_R_bb_ > div.gap-4 span"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_R_bb_\"]/div[2]/button[1]/span"
+                ],
+                [
+                    "pierce/#radix-_R_bb_ > div.gap-4 span"
+                ]
+            ],
+            "offsetY": 16.89581298828125,
+            "offsetX": 22.423583984375
+        },
+        {
+            "type": "change",
+            "value": "thanhnt324",
+            "selectors": [
+                [
+                    "aria/Tên đăng nhập"
+                ],
+                [
+                    "#username"
+                ],
+                [
+                    "xpath///*[@id=\"username\"]"
+                ],
+                [
+                    "pierce/#username"
+                ]
+            ],
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "change",
+            "value": "thanh123",
+            "selectors": [
+                [
+                    "aria/Mật khẩu"
+                ],
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ]
+            ],
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "click",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_",
+            "selectors": [
+                [
+                    "aria/Tên đăng nhập"
+                ],
+                [
+                    "#username"
+                ],
+                [
+                    "xpath///*[@id=\"username\"]"
+                ],
+                [
+                    "pierce/#username"
+                ],
+                [
+                    "text/thanhnt324"
+                ]
+            ],
+            "offsetY": 22.03125,
+            "offsetX": 155
+        },
+        {
+            "type": "keyDown",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_",
+            "key": "Control"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_",
+            "key": "a"
+        },
+        {
+            "type": "keyUp",
+            "key": "Control",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "keyUp",
+            "key": "a",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "change",
+            "value": "thanhnt324",
+            "selectors": [
+                [
+                    "aria/Tên đăng nhập"
+                ],
+                [
+                    "#username"
+                ],
+                [
+                    "xpath///*[@id=\"username\"]"
+                ],
+                [
+                    "pierce/#username"
+                ],
+                [
+                    "text/thanhnt324"
+                ]
+            ],
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_",
+            "key": "Tab"
+        },
+        {
+            "type": "keyUp",
+            "key": "Tab",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "change",
+            "value": "thanh123",
+            "selectors": [
+                [
+                    "aria/Mật khẩu"
+                ],
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ],
+                [
+                    "text/thanh123"
+                ]
+            ],
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_"
+        },
+        {
+            "type": "click",
+            "target": "https://acc.fang.vn/login?login_challenge=jFTR5o3OLOChkodGZhRoXOIOMNwHB-ZaGHZOIjrQLQDSxVDrqouYWmOeLuUqx_z1MVgj7BbdCYSRb5ptYtk9dEx34SM9RbtRhERETsRwfWogYQe1SZnH4h5ncOJlXBC4wh76BDUU5LXi5BZEXaISXxLjP-T0GMgcnNQi6Zd7498v1l13D5KUVvDyhikupWRS07njFXY5khfCSLDtDzwb8RX-HNC5V5xjTbhyRUFYm0YLRImTL0jAXGtkQ-DSo5nxvakGGNthfuS7Tio9x6Gb3HxnnqWdE-nmHvhb8K1mI4aSKyEcNVupw3IedvHLfGF7l4O6FRnfRFtEpCz9M7B1R7sG5e9fERRm2h9r9KzYw84YngTN_VN0FQx5NCJ4nMjG0K6qWY_4iMUC3zIVsxRr6IQQw65uY3L5XOrIwoRgH-rsQLJTVKXXzqv4dtsCbBeocSSnwPJD_Fl_Uo18igE112yj02hM7r-kIbsd-3wyPzKyx0mfVy-6uE62QQa0SXkAqBumdxwFQyiD06iXKJ3HUFA0hodtPfe0a62UWNCJcsOi_KAxXVTUauiDtDyHTvucvDB5IA1mtkn8Qx2oplZXFVjLUIbJJDHyhmXbA769Z5ZtN1w4IhR3QPxeuTVTt3ncYE5sgC-Bc5QgV6pDbkpealoq5n5Pt-UWi0trqYkNWo9CCmJdxajwgHH7LPYEdFlXTeIWxgXaO2YH5a8XMtGBmUNemr6n94iVMiA-_vSp-zJxjmOv_S3THyDt6fh_AP2l-2-e6hAsDLAZw0DuuVLdRvH_6fUjb07bsEqG0gyTkn12iZa3AJ695eew0kN7Fw2aQgyzLQ1Fsh7S6S0i1cVQQSHaWPgG82go1TR5h76OLAc6b6BKPhBAFgGZv8pm_xGzs8eCkf6l4hX0w5t7OInQHALQKvNMnUitU0NXWqDfrK3IP3bzktYX11QOifC_o2dJPEWIr22WJdkHjBXtM-BYO4gX0vOSEtli7hdIRjGajQyW66Zft2caOsyTQbpItscvRv6CZOPY8NBjO_SYhLA8FCvUr0oWety4QB5C4vtX7c9n2KTT31l7Yh7-XN2Ag-T66HUMh0KeLEgOKHB-Fudw6NWOGH3jkB_8kCUw5LTv3QHkBA7o9OiH9EaJPsgGHZnKT7I_n9Bzl0HCz6wEe9SOqyjGpQbIhzZ73H1lx_hpldpbODyVdKk6YlmMQlEtkwVHiGsZAAiU5lwJ1Zpuxo2DhKTs7LsvBglW1Dv9J-EUMBR0DPL00o7IzDDQyre9fAwQj1lWv8Qz9YA2drrboiFzjzNeD0NLXovl_MuOhnBUjlCq_lMLt6aQnjc19Q9aBvHJZSIQ3yf-J2-EHXqBrOGh3DL0ItTGSF__iCWGkNDPkQNXSGxENAwDYixLbD0B86D4xOTtP-Bevox6I94-cHi5YBVaToH3FPaJiv7FqFCc5ewPbeFk8_KR1sBV1l-ChO4Pe6pGHY7e31yICV9brhXeWfQkJo2ySaG6CQHMb7ByoWsAe3r_rV3gHmFko1MHPUViS5-4Sj34AQwyoXKQHso9nXoftwc1SFJdjaTDCCUnqJmiJ3TeJ4N99Vw4y3p5EsUhs2SsQSHJh2gLSA4wy2f1WQtjcS61_Dx_",
+            "selectors": [
+                [
+                    "aria/Đăng nhập[role=\"button\"]"
+                ],
+                [
+                    "button"
+                ],
+                [
+                    "xpath///*[@id=\"loginForm\"]/button"
+                ],
+                [
+                    "pierce/button"
+                ]
+            ],
+            "offsetY": 11.03125,
+            "offsetX": 135
+        },
+        {
+            "type": "keyDown",
+            "target": "https://gati.vn/",
+            "key": "Alt"
+        }
+    ]
+}

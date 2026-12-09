@@ -1,0 +1,664 @@
+{
+    "title": "Play + Charge Game Kiếm Vũ Phong Vân",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2122,
+            "height": 1011,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://gati.vn/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://gati.vn/",
+                    "title": "Gati Games"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#swiper-wrapper-108dd90c7a39957c1"
+                ],
+                [
+                    "xpath///*[@id=\"swiper-wrapper-108dd90c7a39957c1\"]"
+                ],
+                [
+                    "pierce/#swiper-wrapper-108dd90c7a39957c1"
+                ]
+            ],
+            "offsetY": 79.8055419921875,
+            "offsetX": 1041.9999923706055
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "main div > div.flex > div > div:nth-of-type(2) button"
+                ],
+                [
+                    "xpath//html/body/main/div/div[3]/div[2]/div/div[3]/div/div[2]/div/div[2]/button"
+                ],
+                [
+                    "pierce/main div > div.flex > div > div:nth-of-type(2) button"
+                ]
+            ],
+            "offsetY": 22.4534912109375,
+            "offsetX": 194.38455200195312
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 880,
+            "offsetX": 998
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 880,
+            "offsetX": 1000
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 179,
+            "offsetX": 1271
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 179,
+            "offsetX": 1271
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 169,
+            "offsetX": 1283
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 791,
+            "offsetX": 1098
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 791,
+            "offsetX": 1098
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 735,
+            "offsetX": 1093
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 779,
+            "offsetX": 1083
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 779,
+            "offsetX": 1083
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 641,
+            "offsetX": 1091
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 899,
+            "offsetX": 1291
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 786,
+            "offsetX": 1118
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 786,
+            "offsetX": 1118
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 786,
+            "offsetX": 1118
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 786,
+            "offsetX": 1118
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 722,
+            "offsetX": 1086
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 783,
+            "offsetX": 1083
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 780,
+            "offsetX": 1083
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 755,
+            "offsetX": 1141
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 908,
+            "offsetX": 1306
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 784,
+            "offsetX": 1152
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 453,
+            "offsetX": 208
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 839,
+            "offsetX": 1063
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 560,
+            "offsetX": 1146
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 393,
+            "offsetX": 912
+        },
+        {
+            "type": "click",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "selectors": [
+                [
+                    "div.login-section > div"
+                ],
+                [
+                    "xpath//html/body/main/section/main/div[2]/div/div/div/div/div[8]/div/div[1]/div[2]/div"
+                ],
+                [
+                    "pierce/div.login-section > div"
+                ]
+            ],
+            "offsetY": 98.65625,
+            "offsetX": 160,
+            "duration": 949.2999999970198
+        },
+        {
+            "type": "keyDown",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "key": "Control"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "key": "c"
+        },
+        {
+            "type": "keyUp",
+            "key": "c",
+            "target": "https://shop.vnggames.com/vn/game/kvpv"
+        },
+        {
+            "type": "keyUp",
+            "key": "Control",
+            "target": "https://shop.vnggames.com/vn/game/kvpv"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "key": "Control"
+        },
+        {
+            "type": "keyUp",
+            "key": "Control",
+            "target": "https://shop.vnggames.com/vn/game/kvpv"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "key": "Control"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "key": "f"
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 938,
+            "offsetX": 1301
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 35
+        },
+        {
+            "type": "keyDown",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "key": "Control"
+        },
+        {
+            "type": "keyUp",
+            "key": "Control",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd"
+        },
+        {
+            "type": "doubleClick",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 295,
+            "offsetX": 1078
+        },
+        {
+            "type": "click",
+            "target": "https://kvpv-tjqy-center.choingay.vn/client/main?sdk=6103&versionname=vn&configType=_yuenan&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1046&9130_game_partner_id=5&9130_game_pkg=tjqy_yn_fpt&9130_platform_os=fpt&platform=fptplay&code=1164919c69013fa1287c&trace_id=Q3dhEr5m%2FbY9MnRoHfflUv4xNP26c2DwkM9TNBKVm8gZXKSd",
+            "selectors": [
+                [
+                    "#layaCanvas"
+                ],
+                [
+                    "xpath///*[@id=\"layaCanvas\"]"
+                ],
+                [
+                    "pierce/#layaCanvas"
+                ]
+            ],
+            "offsetY": 252,
+            "offsetX": 1190
+        },
+        {
+            "type": "click",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "selectors": [
+                [
+                    "div.css-smqo98 > div"
+                ],
+                [
+                    "xpath//html/body/main/section/main/div[2]/div"
+                ],
+                [
+                    "pierce/div.css-smqo98 > div"
+                ]
+            ],
+            "offsetY": 235,
+            "offsetX": 225
+        },
+        {
+            "type": "keyDown",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "key": "Control"
+        },
+        {
+            "type": "keyDown",
+            "target": "https://shop.vnggames.com/vn/game/kvpv",
+            "key": "f"
+        }
+    ]
+}
