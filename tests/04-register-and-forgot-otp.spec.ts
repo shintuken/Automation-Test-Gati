@@ -4,34 +4,23 @@ import path from 'path';
 import {
   annotateUat,
   getRegisterAccountInfo,
+  loadLastRegisteredAccount,
   logoutFromHeader,
   RegisterCandidate,
+  saveLastRegisteredAccount,
 } from '../src/utils/gati-helpers';
 
 const RUN_OTP = process.env.RUN_OTP_TESTS === 'true';
 const OTP_DROP_FILE = path.resolve(process.cwd(), '.otp-code.txt');
-const LAST_REGISTERED_FILE = path.resolve(process.cwd(), '.last-registered.json');
 
 let lastRegisteredAccount: RegisterCandidate | null = null;
-
-function saveLastRegisteredAccount(candidate: RegisterCandidate): void {
-  lastRegisteredAccount = candidate;
-  fs.writeFileSync(LAST_REGISTERED_FILE, JSON.stringify(candidate, null, 2), 'utf8');
-}
 
 function loadForgotPassUsername(fallbackUsername: string): string {
   if (lastRegisteredAccount?.username) {
     return lastRegisteredAccount.username;
   }
-  if (fs.existsSync(LAST_REGISTERED_FILE)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(LAST_REGISTERED_FILE, 'utf8'));
-      if (parsed?.username) return parsed.username;
-    } catch {
-      // ignore parse error and use fallback
-    }
-  }
-  return fallbackUsername;
+  const saved = loadLastRegisteredAccount();
+  return saved?.username || fallbackUsername;
 }
 
 export async function submitRegisterWithRetry(
@@ -182,7 +171,12 @@ test.describe.serial('OTP Flows: Đăng Ký Tài Khoản Mới & Quên Mật Kh�
     }
 
     const chosen = await submitRegisterWithRetry(popup, candidates, password);
-    saveLastRegisteredAccount(chosen);
+    lastRegisteredAccount = chosen;
+    saveLastRegisteredAccount({
+      ...chosen,
+      password,
+      createdAt: new Date().toISOString(),
+    });
 
     annotateUat(testInfo, {
       module: 'Đăng Ký - SĐT',

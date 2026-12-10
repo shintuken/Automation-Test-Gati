@@ -1,4 +1,53 @@
 import { expect, Page, TestInfo } from '@playwright/test';
+import fs from 'fs';
+import path from 'path';
+
+export const LAST_REGISTERED_FILE = path.resolve(process.cwd(), '.last-registered.json');
+
+export interface LastRegisteredAccount {
+  username: string;
+  displayName: string;
+  password?: string;
+  createdAt?: string;
+}
+
+export function saveLastRegisteredAccount(account: LastRegisteredAccount): void {
+  fs.writeFileSync(LAST_REGISTERED_FILE, JSON.stringify(account, null, 2), 'utf8');
+}
+
+export function loadLastRegisteredAccount(): LastRegisteredAccount | null {
+  if (!fs.existsSync(LAST_REGISTERED_FILE)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(LAST_REGISTERED_FILE, 'utf8'));
+    if (parsed?.username) return parsed as LastRegisteredAccount;
+  } catch {
+    // ignore corrupt cache
+  }
+  return null;
+}
+
+export function getIngameCredentialsAndMode(): {
+  username: string;
+  password: string;
+  mode: 'new_account' | 'existing_account';
+  source: 'last-registered' | 'default-env';
+} {
+  const lastReg = loadLastRegisteredAccount();
+  if (lastReg?.username) {
+    const password =
+      lastReg.password?.trim() || process.env.GATI_REGISTER_PASSWORD?.trim() || 'thanh123';
+    const mode =
+      (process.env.INGAME_ACCOUNT_MODE_FORCE as 'new_account' | 'existing_account' | undefined) ||
+      'new_account';
+    return { username: lastReg.username, password, mode, source: 'last-registered' };
+  }
+
+  const { username, password } = getEnvCredentials();
+  const mode =
+    (process.env.INGAME_ACCOUNT_MODE as 'new_account' | 'existing_account' | undefined) ||
+    'existing_account';
+  return { username, password, mode, source: 'default-env' };
+}
 
 export interface UatMeta {
   module: string;
