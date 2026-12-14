@@ -6,3 +6,4 @@ reports/
 .env
 .otp-code.txt
 .last-registered.json
+.ingame-ready.txt

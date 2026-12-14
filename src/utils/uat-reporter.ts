@@ -1,4 +1,5 @@
 import type { FullConfig, FullResult, Reporter, Suite, TestCase, TestResult } from '@playwright/test/reporter';
+import ExcelJS from 'exceljs';
 import fs from 'fs';
 import path from 'path';
 
@@ -31,6 +32,16 @@ function csvEscape(val: string | number): string {
   return s;
 }
 
+function sanitizeFilename(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+    .toLowerCase();
+}
+
 function getAnnotation(test: TestCase, type: string): string {
   const found = test.annotations.find((a) => a.type === type);
   return found?.description?.trim() ?? '';
@@ -41,17 +52,23 @@ function stripAnsi(str: string): string {
 }
 
 export default class UatReporter implements Reporter {
-  private rows: UatRow[] = [];
+  private currentRunRows: UatRow[] = [];
   private baseUrl = 'https://gati.vn';
   private startTime = Date.now();
+  private outDir = '';
+  private shotsDir = '';
 
   onBegin(config: FullConfig, _suite: Suite): void {
     this.startTime = Date.now();
     this.baseUrl = config.projects[0]?.use?.baseURL || process.env.GATI_BASE_URL || 'https://gati.vn';
+    const today = getTodayStr();
+    this.outDir = path.resolve(process.cwd(), 'reports', today);
+    this.shotsDir = path.join(this.outDir, 'screenshots');
+    fs.mkdirSync(this.shotsDir, { recursive: true });
   }
 
   onTestEnd(test: TestCase, result: TestResult): void {
-    const idx = this.rows.length + 1;
+    const idx = this.currentRunRows.length + 1;
     const moduleName = getAnnotation(test, 'uat_module') || path.basename(test.location.file, '.spec.ts');
     const action = getAnnotation(test, 'uat_action') || test.title;
     const expected = getAnnotation(test, 'uat_expected') || 'Hiển thị và hoạt động đúng';
@@ -67,7 +84,7 @@ export default class UatReporter implements Reporter {
     } else if (result.status === 'skipped') {
       status = 'BLOCKED';
       const skipReason = getAnnotation(test, 'skip');
-      actualResult = skipReason ? `Bỏ qua: ${skipReason}` : 'Bỏ qua (chờ xác nhận OTP / điều kiện trước)';
+      actualResult = skipReason ? `Bỏ qua: ${skipReason}` : 'Bỏ qua';
     } else {
       status = 'FAIL';
       const rawErr = result.errors?.[0]?.message || result.status;
@@ -76,10 +93,28 @@ export default class UatReporter implements Reporter {
       if (!note) note = cleanErr;
     }
 
-    const shotAttachment = result.attachments.find((a) => a.name === 'screenshot' && a.path);
-    const screenshotPath = shotAttachment?.path || '';
+    // Uu tien anh dinh kem bang chung tu test (profile-*, shop-*), sau do moi lay screenshot mac dinh cua Playwright
+    const imageAttachments = result.attachments.filter(
+      (a) => a.path && fs.existsSync(a.path) && (a.contentType?.startsWith('image/') || a.path.endsWith('.png')),
+    );
+    const chosenAttachment =
+      imageAttachments.find((a) => a.name.startsWith('profile-') || a.name.startsWith('evidence-')) ||
+      imageAttachments.find((a) => a.name === 'screenshot') ||
+      imageAttachments[0];
 
-    this.rows.push({
+    let savedShotPath = '';
+    if (chosenAttachment?.path) {
+      const destName = `${sanitizeFilename(test.title) || `tc-${idx}`}.png`;
+      const destPath = path.join(this.shotsDir, destName);
+      try {
+        fs.copyFileSync(chosenAttachment.path, destPath);
+        savedShotPath = destPath;
+      } catch {
+        savedShotPath = chosenAttachment.path;
+      }
+    }
+
+    this.currentRunRows.push({
       id: idx,
       testCase: test.title,
       module: moduleName,
@@ -88,28 +123,51 @@ export default class UatReporter implements Reporter {
       actualResult,
       status,
       durationMs: result.duration,
-      screenshotPath,
+      screenshotPath: savedShotPath,
       note,
     });
   }
 
-  onEnd(_result: FullResult): void {
+  async onEnd(_result: FullResult): Promise<void> {
     const today = getTodayStr();
-    const outDir = path.resolve(process.cwd(), 'reports', today);
-    fs.mkdirSync(outDir, { recursive: true });
+    const jsonPath = path.join(this.outDir, `uat-report-${today}.json`);
 
-    const total = this.rows.length;
-    const passCount = this.rows.filter((r) => r.status === 'PASS').length;
-    const failCount = this.rows.filter((r) => r.status === 'FAIL').length;
-    const blockedCount = this.rows.filter((r) => r.status === 'BLOCKED').length;
+    // Gop cong don ket qua voi cac lan chay truoc trong cung ngay (upsert theo ten testCase)
+    let mergedRows: UatRow[] = [];
+    if (fs.existsSync(jsonPath)) {
+      try {
+        const prev = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+        if (Array.isArray(prev?.rows)) {
+          mergedRows = prev.rows;
+        }
+      } catch {
+        mergedRows = [];
+      }
+    }
+
+    for (const row of this.currentRunRows) {
+      const existingIdx = mergedRows.findIndex((r) => r.testCase === row.testCase);
+      if (existingIdx >= 0) {
+        mergedRows[existingIdx] = row;
+      } else {
+        mergedRows.push(row);
+      }
+    }
+
+    // Danh so lai ID tuan tu 1..N
+    mergedRows = mergedRows.map((r, i) => ({ ...r, id: i + 1 }));
+
+    const total = mergedRows.length;
+    const passCount = mergedRows.filter((r) => r.status === 'PASS').length;
+    const failCount = mergedRows.filter((r) => r.status === 'FAIL').length;
+    const blockedCount = mergedRows.filter((r) => r.status === 'BLOCKED').length;
     const executedCount = passCount + failCount;
 
-    const passRate = total > 0 ? (passCount / total).toFixed(4) : '0';
-    const failRate = total > 0 ? (failCount / total).toFixed(4) : '0';
-    const blockedRate = total > 0 ? (blockedCount / total).toFixed(4) : '0';
-    const completionRate = total > 0 ? (executedCount / total).toFixed(4) : '0';
+    const passRate = total > 0 ? Number((passCount / total).toFixed(4)) : 0;
+    const failRate = total > 0 ? Number((failCount / total).toFixed(4)) : 0;
+    const blockedRate = total > 0 ? Number((blockedCount / total).toFixed(4)) : 0;
+    const completionRate = total > 0 ? Number((executedCount / total).toFixed(4)) : 0;
 
-    // 1. Export JSON payload (dung cho Google Sheets Apps Script)
     const jsonPayload = {
       testDate: today,
       generatedAt: new Date().toISOString(),
@@ -121,17 +179,18 @@ export default class UatReporter implements Reporter {
         fail: failCount,
         blocked: blockedCount,
         notExecuted: 0,
-        passRate: Number(passRate),
-        failRate: Number(failRate),
-        blockedRate: Number(blockedRate),
-        completionRate: Number(completionRate),
+        passRate,
+        failRate,
+        blockedRate,
+        completionRate,
       },
-      rows: this.rows,
+      rows: mergedRows,
     };
-    const jsonPath = path.join(outDir, `uat-report-${today}.json`);
+
+    // 1. JSON (dung cho Google Sheets Apps Script & merge trong ngay)
     fs.writeFileSync(jsonPath, JSON.stringify(jsonPayload, null, 2), 'utf8');
 
-    // 2. Export CSV theo dung format mau Gati Games - Portal_UAT_Report_MVP_Version
+    // 2. CSV (khop format Portal_UAT_Report_MVP_Version)
     const csvLines: string[] = [];
     csvLines.push(',Test Execution Info,,,,Execution Summary,,,,,,,,,,,');
     csvLines.push(',Module,,Daily Automation,,Metric,Count,Pass Rate,Fail Rate,Blocked Rate,Completion Rate,,,,,,');
@@ -143,43 +202,214 @@ export default class UatReporter implements Reporter {
     csvLines.push(',,,,,,,,,,,,,,,,');
     csvLines.push(',ID,Test Case,Module,Action,,Expected Result,,,Actual Result,,,Pass,Not Pass,Blocked,Screenshot,Note');
 
-    for (const r of this.rows) {
-      const passMark = r.status === 'PASS' ? 'x' : '';
-      const failMark = r.status === 'FAIL' ? 'x' : '';
-      const blockedMark = r.status === 'BLOCKED' ? 'x' : '';
-      const rowCols = [
-        '',
-        r.id,
-        csvEscape(r.testCase),
-        csvEscape(r.module),
-        csvEscape(r.action),
-        '',
-        csvEscape(r.expectedResult),
-        '',
-        '',
-        csvEscape(r.actualResult),
-        '',
-        '',
-        passMark,
-        failMark,
-        blockedMark,
-        csvEscape(r.screenshotPath ? path.basename(r.screenshotPath) : ''),
-        csvEscape(r.note),
-      ];
-      csvLines.push(rowCols.join(','));
+    for (const r of mergedRows) {
+      csvLines.push(
+        [
+          '',
+          r.id,
+          csvEscape(r.testCase),
+          csvEscape(r.module),
+          csvEscape(r.action),
+          '',
+          csvEscape(r.expectedResult),
+          '',
+          '',
+          csvEscape(r.actualResult),
+          '',
+          '',
+          r.status === 'PASS' ? 'x' : '',
+          r.status === 'FAIL' ? 'x' : '',
+          r.status === 'BLOCKED' ? 'x' : '',
+          csvEscape(r.screenshotPath ? path.basename(r.screenshotPath) : ''),
+          csvEscape(r.note),
+        ].join(','),
+      );
     }
-
-    const csvPath = path.join(outDir, `uat-report-${today}.csv`);
+    const csvPath = path.join(this.outDir, `uat-report-${today}.csv`);
     fs.writeFileSync(csvPath, '\uFEFF' + csvLines.join('\r\n'), 'utf8');
 
-    // 3. Export HTML summary nhe de mo xem nhanh
-    const htmlPath = path.join(outDir, `uat-report-${today}.html`);
+    // 3. Excel .xlsx that co nhung anh bang chung truc tiep vao cot Screenshot
+    const xlsxPath = path.join(this.outDir, `uat-report-${today}.xlsx`);
+    await this.writeExcelWithScreenshots(xlsxPath, jsonPayload);
+
+    // 4. HTML Summary co nhung anh bang chung
+    const htmlPath = path.join(this.outDir, `uat-report-${today}.html`);
     fs.writeFileSync(htmlPath, this.renderHtml(jsonPayload), 'utf8');
 
-    console.log(`\n[UAT Report] Da xuat report ngay ${today}:`);
-    console.log(`  - CSV (Excel/UAT format): ${csvPath}`);
-    console.log(`  - HTML Summary:           ${htmlPath}`);
-    console.log(`  - JSON (Push GSheet):     ${jsonPath}`);
+    console.log(`\n[UAT Report] Da xuat & gop report ngay ${today} (${total} TC: ${passCount} PASS, ${failCount} FAIL, ${blockedCount} BLOCKED):`);
+    console.log(`  - Excel (.xlsx co anh bang chung): ${xlsxPath}`);
+    console.log(`  - HTML Summary:                    ${htmlPath}`);
+    console.log(`  - CSV (UAT format):                ${csvPath}`);
+    console.log(`  - Thu muc anh bang chung:          ${this.shotsDir}`);
+  }
+
+  private async writeExcelWithScreenshots(
+    xlsxPath: string,
+    data: {
+      testDate: string;
+      environment: string;
+      summary: {
+        total: number;
+        pass: number;
+        fail: number;
+        blocked: number;
+        passRate: number;
+        failRate: number;
+        blockedRate: number;
+        completionRate: number;
+      };
+      rows: UatRow[];
+    },
+  ): Promise<void> {
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = 'Gati QA Automation';
+    workbook.created = new Date();
+
+    const sheet = workbook.addWorksheet(`UAT_${data.testDate}`);
+
+    // Thiet lap do rong cot
+    sheet.columns = [
+      { key: 'id', width: 6 },
+      { key: 'testCase', width: 34 },
+      { key: 'module', width: 22 },
+      { key: 'action', width: 36 },
+      { key: 'expected', width: 36 },
+      { key: 'actual', width: 34 },
+      { key: 'pass', width: 9 },
+      { key: 'fail', width: 10 },
+      { key: 'blocked', width: 10 },
+      { key: 'screenshot', width: 30 },
+      { key: 'note', width: 30 },
+    ];
+
+    // Khoi Summary phia tren
+    sheet.mergeCells('A1:D1');
+    sheet.getCell('A1').value = 'Test Execution Info';
+    sheet.getCell('A1').font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' } };
+    sheet.getCell('A1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+
+    sheet.mergeCells('E1:K1');
+    sheet.getCell('E1').value = 'Execution Summary';
+    sheet.getCell('E1').font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' } };
+    sheet.getCell('E1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+
+    sheet.getCell('A2').value = 'Module';
+    sheet.getCell('B2').value = 'Daily Automation';
+    sheet.getCell('A3').value = 'Test Date';
+    sheet.getCell('B3').value = data.testDate;
+    sheet.getCell('A4').value = 'Environment';
+    sheet.getCell('B4').value = data.environment;
+
+    sheet.getCell('E2').value = 'Metric';
+    sheet.getCell('F2').value = 'Count';
+    sheet.getCell('G2').value = 'Pass Rate';
+    sheet.getCell('H2').value = 'Fail Rate';
+    sheet.getCell('I2').value = 'Blocked Rate';
+    sheet.getCell('J2').value = 'Completion';
+    ['E2', 'F2', 'G2', 'H2', 'I2', 'J2'].forEach((c) => {
+      sheet.getCell(c).font = { bold: true };
+      sheet.getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+    });
+
+    sheet.getCell('E3').value = 'Total Test Cases';
+    sheet.getCell('F3').value = data.summary.total;
+    sheet.getCell('G3').value = `${(data.summary.passRate * 100).toFixed(1)}%`;
+    sheet.getCell('H3').value = `${(data.summary.failRate * 100).toFixed(1)}%`;
+    sheet.getCell('I3').value = `${(data.summary.blockedRate * 100).toFixed(1)}%`;
+    sheet.getCell('J3').value = `${(data.summary.completionRate * 100).toFixed(1)}%`;
+
+    sheet.getCell('E4').value = 'Pass';
+    sheet.getCell('F4').value = data.summary.pass;
+    sheet.getCell('E5').value = 'Fail';
+    sheet.getCell('F5').value = data.summary.fail;
+    sheet.getCell('E6').value = 'Blocked';
+    sheet.getCell('F6').value = data.summary.blocked;
+
+    // Header bang chi tiet tai dong 8
+    const headerRowIdx = 8;
+    const headerRow = sheet.getRow(headerRowIdx);
+    headerRow.values = [
+      'ID',
+      'Test Case',
+      'Module',
+      'Action',
+      'Expected Result',
+      'Actual Result',
+      'Pass',
+      'Not Pass',
+      'Blocked',
+      'Screenshot (Bằng chứng)',
+      'Note',
+    ];
+    headerRow.height = 24;
+    headerRow.eachCell((cell) => {
+      cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+      cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+    });
+
+    // Ghi tung dong test case + nhung anh bang chung
+    for (let i = 0; i < data.rows.length; i++) {
+      const r = data.rows[i];
+      const excelRowNum = headerRowIdx + 1 + i;
+      const row = sheet.getRow(excelRowNum);
+      row.values = [
+        r.id,
+        r.testCase,
+        r.module,
+        r.action,
+        r.expectedResult,
+        r.actualResult,
+        r.status === 'PASS' ? 'x' : '',
+        r.status === 'FAIL' ? 'x' : '',
+        r.status === 'BLOCKED' ? 'x' : '',
+        r.screenshotPath ? '' : '(Không có ảnh)',
+        r.note,
+      ];
+
+      row.eachCell((cell, colNum) => {
+        cell.alignment = {
+          vertical: 'top',
+          horizontal: colNum === 1 || (colNum >= 7 && colNum <= 9) ? 'center' : 'left',
+          wrapText: true,
+        };
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        };
+      });
+
+      if (r.status === 'PASS') {
+        row.getCell(7).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD1FAE5' } };
+        row.getCell(7).font = { bold: true, color: { argb: 'FF065F46' } };
+      } else if (r.status === 'FAIL') {
+        row.getCell(8).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEE2E2' } };
+        row.getCell(8).font = { bold: true, color: { argb: 'FF991B1B' } };
+      } else {
+        row.getCell(9).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF3C7' } };
+        row.getCell(9).font = { bold: true, color: { argb: 'FF92400E' } };
+      }
+
+      if (r.screenshotPath && fs.existsSync(r.screenshotPath)) {
+        row.height = 95;
+        const imgId = workbook.addImage({
+          filename: r.screenshotPath,
+          extension: 'png',
+        });
+        // Cot J (0-based col = 9), row 0-based = excelRowNum - 1
+        sheet.addImage(imgId, {
+          tl: { col: 9.05, row: excelRowNum - 0.95 },
+          ext: { width: 195, height: 112 },
+        });
+      } else {
+        row.height = 28;
+      }
+    }
+
+    sheet.views = [{ state: 'frozen', ySplit: headerRowIdx }];
+    await workbook.xlsx.writeFile(xlsxPath);
   }
 
   private renderHtml(data: {
@@ -196,6 +426,10 @@ export default class UatReporter implements Reporter {
       .map((r) => {
         const badgeClass =
           r.status === 'PASS' ? 'badge-pass' : r.status === 'FAIL' ? 'badge-fail' : 'badge-blocked';
+        const shotRel = r.screenshotPath ? `screenshots/${path.basename(r.screenshotPath)}` : '';
+        const shotHtml = shotRel
+          ? `<a href="${escapeHtml(shotRel)}" target="_blank"><img src="${escapeHtml(shotRel)}" style="max-width:180px;border-radius:6px;border:1px solid #334155;" /></a>`
+          : '-';
         return `<tr>
           <td><strong>${r.id}</strong></td>
           <td>${escapeHtml(r.module)}</td>
@@ -204,7 +438,7 @@ export default class UatReporter implements Reporter {
           <td>${escapeHtml(r.expectedResult)}</td>
           <td>${escapeHtml(r.actualResult)}</td>
           <td><span class="badge ${badgeClass}">${r.status}</span></td>
-          <td>${(r.durationMs / 1000).toFixed(1)}s</td>
+          <td>${shotHtml}</td>
           <td>${escapeHtml(r.note)}</td>
         </tr>`;
       })
@@ -217,7 +451,7 @@ export default class UatReporter implements Reporter {
   <title>Gati UAT Daily Report - ${data.testDate}</title>
   <style>
     body { font-family: "Segoe UI", system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
-    .wrap { max-width: 1280px; margin: 0 auto; }
+    .wrap { max-width: 1400px; margin: 0 auto; }
     h1 { margin: 0 0 6px; font-size: 22px; }
     .meta { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
@@ -237,7 +471,7 @@ export default class UatReporter implements Reporter {
 <body>
   <div class="wrap">
     <h1>Gati Games — Portal UAT Daily Report (${data.testDate})</h1>
-    <div class="meta">Environment: ${escapeHtml(data.environment)} &bull; Tổng thời gian: ${data.durationSeconds}s</div>
+    <div class="meta">Environment: ${escapeHtml(data.environment)} &bull; Tổng thời gian lượt cuối: ${data.durationSeconds}s</div>
     <div class="kpis">
       <div class="kpi"><div class="lbl">Total</div><div class="val">${data.summary.total}</div></div>
       <div class="kpi"><div class="lbl">Pass</div><div class="val pass">${data.summary.pass}</div></div>
@@ -247,7 +481,7 @@ export default class UatReporter implements Reporter {
     <table>
       <thead>
         <tr>
-          <th>ID</th><th>Module</th><th>Test Case</th><th>Action</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Time</th><th>Note</th>
+          <th>ID</th><th>Module</th><th>Test Case</th><th>Action</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Screenshot</th><th>Note</th>
         </tr>
       </thead>
       <tbody>${rowsHtml}</tbody>

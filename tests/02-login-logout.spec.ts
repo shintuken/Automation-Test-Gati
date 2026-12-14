@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import {
   annotateUat,
-  getEnvCredentials,
+  getActiveTestCredentials,
   loginViaAuthModal,
   loginViaHeader,
   logoutFromHeader,
@@ -9,11 +9,12 @@ import {
 
 test.describe('Authentication: Login 3 Entry Points & Logout', () => {
   test('TC-Login-01: Đăng nhập từ nút Đăng nhập trên Header & Đăng xuất', async ({ page }, testInfo) => {
-    const { username, password } = getEnvCredentials();
+    const { username, password, source } = getActiveTestCredentials();
     annotateUat(testInfo, {
       module: 'Login',
       action: 'Bấm Đăng nhập trên Header -> điền TK/MK trên acc.fang.vn -> kiểm tra Header -> Đăng xuất',
       expected: 'Quay về gati.vn hiển thị icon user, sau đó Đăng xuất trả về nút Đăng nhập',
+      note: `Account: ${username} (${source})`,
     });
 
     await loginViaHeader(page, username, password);
@@ -22,11 +23,12 @@ test.describe('Authentication: Login 3 Entry Points & Logout', () => {
   });
 
   test('TC-Login-02: Đăng nhập khi click vào Banner trang chủ', async ({ page }, testInfo) => {
-    const { username, password } = getEnvCredentials();
+    const { username, password, source } = getActiveTestCredentials();
     annotateUat(testInfo, {
       module: 'Login',
       action: 'Click Banner khi chưa Login -> xác nhận modal Đăng nhập -> điền TK/MK',
       expected: 'Mở modal xác nhận và popup acc.fang.vn, đăng nhập thành công quay về gati.vn',
+      note: `Account: ${username} (${source})`,
     });
 
     await page.goto('/');
@@ -55,11 +57,12 @@ test.describe('Authentication: Login 3 Entry Points & Logout', () => {
   });
 
   test('TC-Login-03: Đăng nhập khi click vào Avatar/Card game', async ({ page }, testInfo) => {
-    const { username, password } = getEnvCredentials();
+    const { username, password, source } = getActiveTestCredentials();
     annotateUat(testInfo, {
       module: 'Login',
       action: 'Click vào ảnh/nút Chơi ngay trên Card game khi chưa Login -> xác nhận Đăng nhập',
       expected: 'Mở modal xác nhận và popup acc.fang.vn, đăng nhập thành công',
+      note: `Account: ${username} (${source})`,
     });
 
     await page.goto('/');

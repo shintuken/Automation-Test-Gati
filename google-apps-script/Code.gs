@@ -14,10 +14,13 @@
  *   - Tu dong ghi them 1 dong lich su vao tab "Summary_History" de theo doi xu huong qua nhieu ngay.
  */
 
+var DEFAULT_SPREADSHEET_ID = '1z0aHzryH5my0YWuLc_guMWhTs7uVSv-TmtX50KVbrV4';
+
 function doPost(e) {
   try {
     var payload = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ssId = payload.spreadsheetId || DEFAULT_SPREADSHEET_ID;
+    var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(ssId);
 
     var testDate = payload.testDate || Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
     var templateName = payload.templateTab || 'Template_Daily';

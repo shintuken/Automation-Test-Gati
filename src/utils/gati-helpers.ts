@@ -26,27 +26,43 @@ export function loadLastRegisteredAccount(): LastRegisteredAccount | null {
   return null;
 }
 
+export function getActiveTestCredentials(): {
+  username: string;
+  password: string;
+  source: 'last-registered' | 'default-env';
+} {
+  const lastReg = loadLastRegisteredAccount();
+  if (lastReg?.username) {
+    const password =
+      lastReg.password?.trim() ||
+      process.env.GATI_RESET_PASSWORD?.trim() ||
+      process.env.GATI_TEST_PASSWORD?.trim() ||
+      'thanh123';
+    return { username: lastReg.username, password, source: 'last-registered' };
+  }
+
+  const { username, password } = getEnvCredentials();
+  return { username, password, source: 'default-env' };
+}
+
 export function getIngameCredentialsAndMode(): {
   username: string;
   password: string;
   mode: 'new_account' | 'existing_account';
   source: 'last-registered' | 'default-env';
 } {
-  const lastReg = loadLastRegisteredAccount();
-  if (lastReg?.username) {
-    const password =
-      lastReg.password?.trim() || process.env.GATI_REGISTER_PASSWORD?.trim() || 'thanh123';
+  const active = getActiveTestCredentials();
+  if (active.source === 'last-registered') {
     const mode =
       (process.env.INGAME_ACCOUNT_MODE_FORCE as 'new_account' | 'existing_account' | undefined) ||
       'new_account';
-    return { username: lastReg.username, password, mode, source: 'last-registered' };
+    return { ...active, mode };
   }
 
-  const { username, password } = getEnvCredentials();
   const mode =
     (process.env.INGAME_ACCOUNT_MODE as 'new_account' | 'existing_account' | undefined) ||
     'existing_account';
-  return { username, password, mode, source: 'default-env' };
+  return { ...active, mode };
 }
 
 export interface UatMeta {
@@ -93,6 +109,8 @@ export function getRegisterAccountInfo(): {
   username: string;
   displayName: string;
   password: string;
+  registerPassword: string;
+  resetPassword: string;
   phone: string;
   candidates: RegisterCandidate[];
 } {
@@ -102,7 +120,8 @@ export function getRegisterAccountInfo(): {
 
   const firstUser = process.env.GATI_REGISTER_USERNAME?.trim() || baseUser;
   const firstDisplay = process.env.GATI_REGISTER_DISPLAY_NAME?.trim() || baseDisplay;
-  const password = process.env.GATI_REGISTER_PASSWORD?.trim() || 'thanh123';
+  const registerPassword = process.env.GATI_REGISTER_PASSWORD?.trim() || 'thanh1234';
+  const resetPassword = process.env.GATI_RESET_PASSWORD?.trim() || 'thanh123';
   const phone = process.env.GATI_OTP_PHONE?.trim() || '0389957209';
 
   // Thu lan luot: ten goc, sau do them hau to a..h (toi da 8 lan thu lai)
@@ -122,7 +141,15 @@ export function getRegisterAccountInfo(): {
     }
   }
 
-  return { username: firstUser, displayName: firstDisplay, password, phone, candidates };
+  return {
+    username: firstUser,
+    displayName: firstDisplay,
+    password: registerPassword,
+    registerPassword,
+    resetPassword,
+    phone,
+    candidates,
+  };
 }
 
 /**

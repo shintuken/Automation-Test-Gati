@@ -1,137 +1,175 @@
-import { test, expect, FrameLocator, Page } from '@playwright/test';
+import { test, expect, BrowserContext, Page } from '@playwright/test';
+import fs from 'fs';
 import path from 'path';
+import { execSync } from 'child_process';
 import {
   annotateUat,
-  getIngameCredentialsAndMode,
+  getActiveTestCredentials,
   loginViaHeader,
 } from '../src/utils/gati-helpers';
 import { readUidFromCanvasRegion } from '../src/utils/ocr-helper';
 
-// Giu dung viewport khi record cac clip game de toa do canvas khop chuan
-test.use({ viewport: { width: 2122, height: 1011 } });
+const READY_FILE = path.resolve(process.cwd(), '.ingame-ready.txt');
 
-interface CanvasPoint {
+// Mo cua so Edge full man hinh (maximized) de game hien thi day du, khong bi cat mat phan duoi
+test.use({
+  viewport: null,
+  deviceScaleFactor: undefined,
+  launchOptions: {
+    args: ['--start-maximized'],
+  },
+});
+
+interface RelativeBox {
   x: number;
   y: number;
-  waitMs?: number;
+  width: number;
+  height: number;
 }
 
-interface CanvasGameConfig {
+interface IngameConfig {
   slug: string;
   gameTitle: string;
   shopPathPattern: RegExp;
-  enterGameClicks: CanvasPoint[];
-  tutorialClicks: CanvasPoint[];
-  openTopupClicks: CanvasPoint[];
-  uidProfileClicks: CanvasPoint[];
-  // Toa do vung chua so UID tinh tu goc tren-trai cua #layaCanvas
-  uidOcrClipOffset: { x: number; y: number; width: number; height: number };
+  uidHint: string;
+  // Ty le (0..1) cua vung hien thi UID tinh theo #layaCanvas (khong phu thuoc do phan giai man hinh)
+  uidBoxRatio: RelativeBox;
 }
 
-const GAME_CONFIGS: CanvasGameConfig[] = [
+const GAME_CONFIGS: IngameConfig[] = [
   {
     slug: 'tam-quoc-phan-cong',
     gameTitle: 'Tam Quốc Phản Công',
     shopPathPattern: /shop\.vnggames\.com\/vn\/game\/3qpk/i,
-    enterGameClicks: [
-      { x: 287, y: 712, waitMs: 3000 }, // Vao Game
-      { x: 290, y: 685, waitMs: 1500 }, // Dong Loi ich offline (neu co)
-      { x: 290, y: 685, waitMs: 1200 }, // Dong Chuc mung nhan (neu co)
-    ],
-    tutorialClicks: [
-      // Chuoi click tan thu 40-50s qua Ai 1-5 de mo nut + KNB
-      { x: 290, y: 705, waitMs: 2500 },
-      { x: 290, y: 705, waitMs: 2500 },
-      { x: 99, y: 462, waitMs: 2000 },
-      { x: 291, y: 718, waitMs: 3000 },
-      { x: 291, y: 718, waitMs: 3000 },
-      { x: 290, y: 685, waitMs: 3000 },
-      { x: 291, y: 718, waitMs: 3500 },
-      { x: 291, y: 718, waitMs: 3500 },
-      { x: 290, y: 685, waitMs: 3500 },
-      { x: 291, y: 718, waitMs: 4000 },
-      { x: 290, y: 685, waitMs: 3500 },
-      { x: 526, y: 18, waitMs: 1500 },
-      { x: 518, y: 266, waitMs: 1500 },
-    ],
-    openTopupClicks: [
-      { x: 518, y: 18, waitMs: 1800 }, // Icon + KNB
-      { x: 433, y: 359, waitMs: 3000 }, // Goi nap 20.000 / 10.000 VND -> shop.vnggames.com
-    ],
-    uidProfileClicks: [
-      { x: 80, y: 840, waitMs: 1200 }, // Tro lai tu bang Nap (neu dang mo)
-      { x: 290, y: 520, waitMs: 800 }, // Don popup huong dan can tro (neu co)
-      { x: 35, y: 45, waitMs: 1500 }, // Mo Avatar -> Chi Tiet Chua Cong
-    ],
-    uidOcrClipOffset: { x: 138, y: 392, width: 185, height: 42 },
+    uidHint: 'Bấm Avatar góc trên trái -> mở bảng "Chi Tiết Chúa Công" (hiển thị dòng UID: ...)',
+    uidBoxRatio: { x: 0.12, y: 0.36, width: 0.65, height: 0.16 },
   },
   {
     slug: 'kiem-vu-phong-van',
     gameTitle: 'Kiếm Vũ Phong Vân',
     shopPathPattern: /shop\.vnggames\.com\/vn\/game\/kvpv/i,
-    enterGameClicks: [
-      { x: 1272, y: 178, waitMs: 2000 }, // Dong popup Mua Nhanh 1 TKP
-    ],
-    tutorialClicks: [
-      // Nhiem vu chinh tuyen & don popup Thang Loi / Nhan ngoai hinh
-      { x: 1098, y: 791, waitMs: 3500 },
-      { x: 1093, y: 735, waitMs: 3500 },
-      { x: 1083, y: 779, waitMs: 4000 },
-      { x: 1060, y: 795, waitMs: 2000 }, // Dong y thang loi (neu co)
-      { x: 1091, y: 641, waitMs: 3000 },
-      { x: 1118, y: 786, waitMs: 4500 },
-      { x: 1060, y: 795, waitMs: 2000 },
-    ],
-    openTopupClicks: [
-      { x: 2045, y: 65, waitMs: 1800 }, // Nut Nap goc tren phai -> Qua Nap Lan Dau
-      { x: 1060, y: 860, waitMs: 1800 }, // Nap 6 TKP
-      { x: 1135, y: 610, waitMs: 1800 }, // Bam Dong y tren popup "Tien Phieu khong du"
-      { x: 912, y: 393, waitMs: 3000 }, // Chon goi 20.000 VND -> shop.vnggames.com
-    ],
-    uidProfileClicks: [
-      { x: 35, y: 45, waitMs: 1500 }, // Mo Avatar -> Thong tin nhan vat
-      { x: 1190, y: 252, waitMs: 1000 }, // Bam Sao chep (bo tro them clipboard)
-    ],
-    uidOcrClipOffset: { x: 960, y: 265, width: 220, height: 52 },
+    uidHint: 'Bấm Avatar góc trên trái -> mở "Thông tin nhân vật" (hiển thị Nhân vật ID, có thể bấm Sao chép)',
+    uidBoxRatio: { x: 0.32, y: 0.2, width: 0.36, height: 0.18 },
   },
   {
     slug: 'than-ma-tu-tien',
     gameTitle: 'Thần Ma Tu Tiên',
     shopPathPattern: /shop\.vnggames\.com\/vn\/game\/tmtt/i,
-    enterGameClicks: [
-      { x: 1060, y: 812, waitMs: 6000 }, // Bam Bat dau game
-      { x: 1274, y: 188, waitMs: 1500 }, // Dong popup Dac Quyen Server Nho (neu co)
-      { x: 1060, y: 725, waitMs: 1500 }, // Dong popup VIP / chao mung (neu co)
-    ],
-    tutorialClicks: [
-      // Tang cap tan thu nhanh (~20-25s)
-      { x: 1080, y: 771, waitMs: 4000 },
-      { x: 1080, y: 771, waitMs: 4000 },
-      { x: 1080, y: 771, waitMs: 4000 },
-      { x: 1080, y: 771, waitMs: 4000 },
-      { x: 1110, y: 761, waitMs: 3500 },
-    ],
-    openTopupClicks: [
-      { x: 180, y: 85, waitMs: 1800 }, // Nut Nap goc tren trai (hoac Toc Thang Cap)
-      { x: 1122, y: 582, waitMs: 1800 }, // Qua Nap Dau / Mua Bang
-      { x: 1135, y: 610, waitMs: 1800 }, // Bam Dong y tren popup "Tien Phieu khong du"
-      { x: 945, y: 296, waitMs: 3000 }, // Chon goi 20.000 VND -> shop.vnggames.com
-    ],
-    uidProfileClicks: [
-      { x: 35, y: 105, waitMs: 1500 }, // Mo Avatar -> Cai Dat Tro Choi
-      { x: 1151, y: 693, waitMs: 1000 }, // Bam Sao chep thong tin
-    ],
-    uidOcrClipOffset: { x: 970, y: 670, width: 180, height: 48 },
+    uidHint: 'Bấm Avatar góc trên trái -> mở "Cài Đặt Trò Chơi" (hiển thị Thông tin nhân vật / UID)',
+    uidBoxRatio: { x: 0.32, y: 0.58, width: 0.36, height: 0.2 },
   },
 ];
 
-async function clickCanvasPoints(frame: FrameLocator, points: CanvasPoint[]): Promise<void> {
-  const canvas = frame.locator('#layaCanvas');
-  await expect(canvas).toBeVisible({ timeout: 30_000 });
-  for (const pt of points) {
-    await canvas.click({ position: { x: pt.x, y: pt.y } });
-    await new Promise((r) => setTimeout(r, pt.waitMs ?? 1200));
+function consumeReadySignal(): string | null {
+  if (!fs.existsSync(READY_FILE)) return null;
+  try {
+    const raw = fs.readFileSync(READY_FILE, 'utf8').trim();
+    fs.unlinkSync(READY_FILE);
+    return raw.split(':')[0] || 'READY';
+  } catch {
+    return null;
   }
+}
+
+async function injectFloatingCompareButton(page: Page, gameTitle: string): Promise<void> {
+  await page
+    .evaluate((title) => {
+      (window as unknown as Record<string, unknown>).__GATI_UID_READY = false;
+      const existing = document.getElementById('gati-qa-compare-btn');
+      if (existing) existing.remove();
+
+      const btn = document.createElement('button');
+      btn.id = 'gati-qa-compare-btn';
+      btn.type = 'button';
+      btn.textContent = `✅ [${title}] Đã mở đủ 2 màn hình — BẤM ĐỂ SO SÁNH UID`;
+      Object.assign(btn.style, {
+        position: 'fixed',
+        top: '6px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: '2147483647',
+        background: '#16a34a',
+        color: '#ffffff',
+        border: '2px solid #ffffff',
+        borderRadius: '8px',
+        padding: '8px 18px',
+        fontSize: '14px',
+        fontWeight: '700',
+        cursor: 'pointer',
+        boxShadow: '0 4px 14px rgba(0,0,0,0.45)',
+      });
+      btn.addEventListener('click', () => {
+        (window as unknown as Record<string, unknown>).__GATI_UID_READY = true;
+        btn.textContent = '⏳ Đang chụp ảnh & so sánh 2 UID...';
+        btn.style.background = '#2563eb';
+      });
+      document.body.appendChild(btn);
+    }, gameTitle)
+    .catch(() => undefined);
+}
+
+async function removeFloatingCompareButton(page: Page): Promise<void> {
+  await page
+    .evaluate(() => {
+      const el = document.getElementById('gati-qa-compare-btn');
+      if (el) el.remove();
+      (window as unknown as Record<string, unknown>).__GATI_UID_READY = false;
+    })
+    .catch(() => undefined);
+}
+
+async function waitForUserReady(page: Page, gameTitle: string, uidHint: string): Promise<string> {
+  // Xoa tin hieu cu (neu con sot)
+  consumeReadySignal();
+  await injectFloatingCompareButton(page, gameTitle);
+
+  console.log(`\n[${gameTitle}] Da mo game xong! Hay thao tac tren cua so Edge:`);
+  console.log(`  1) Vao game & mo trang nap (giu tab shop.vnggames.com mo san)`);
+  console.log(`  2) ${uidHint}`);
+  console.log(
+    `>>> Xong ca 2 man hinh: BAM NUT MAU XANH o giua thanh tren cung Edge HOAC bam [Enter] tai terminal nay (go "fail" + Enter neu muon danh dau FAIL)...`,
+  );
+
+  const deadline = Date.now() + 840_000;
+  while (Date.now() < deadline) {
+    const fileSignal = consumeReadySignal();
+    if (fileSignal) {
+      await removeFloatingCompareButton(page);
+      return fileSignal;
+    }
+
+    const clickedInBrowser = await page
+      .evaluate(() => Boolean((window as unknown as Record<string, unknown>).__GATI_UID_READY))
+      .catch(() => false);
+    if (clickedInBrowser) {
+      await removeFloatingCompareButton(page);
+      return 'BROWSER_BTN';
+    }
+
+    await new Promise((r) => setTimeout(r, 300));
+  }
+
+  await removeFloatingCompareButton(page);
+  throw new Error(`[${gameTitle}] Qua thoi gian cho thao tac (14 phut).`);
+}
+
+function readWindowsClipboard(): string {
+  try {
+    return execSync('powershell -NoProfile -Command "Get-Clipboard"', {
+      encoding: 'utf8',
+      timeout: 3_000,
+    }).trim();
+  } catch {
+    return '';
+  }
+}
+
+function findShopPage(context: BrowserContext, pattern: RegExp): Page | undefined {
+  const pages = context.pages().filter((p) => !p.isClosed());
+  return (
+    pages.find((p) => pattern.test(p.url())) ||
+    pages.find((p) => /shop\.vnggames\.com/i.test(p.url()))
+  );
 }
 
 async function extractShopCharacterId(shopPage: Page): Promise<string> {
@@ -155,25 +193,30 @@ async function extractShopCharacterId(shopPage: Page): Promise<string> {
   return foundId;
 }
 
-test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Canvas + OCR + Shop)', () => {
+test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)', () => {
+  // Cho phep toi da 15 phut moi game de ban thoai mai thao tac trong game
+  test.setTimeout(900_000);
+
   for (const cfg of GAME_CONFIGS) {
     test(`Chơi game & đối chiếu UID nạp: ${cfg.gameTitle}`, async ({ page, context }, testInfo) => {
-      const { username, password, mode, source } = getIngameCredentialsAndMode();
+      const { username, password, source } = getActiveTestCredentials();
 
       annotateUat(testInfo, {
         module: 'Tương Tác Games & Nạp Ingame',
-        action: `Vào game ${cfg.gameTitle} (${username} - ${mode}), mở trang nạp shop.vnggames.com và đối chiếu UID bằng OCR/Clipboard`,
+        action: `Mở game ${cfg.gameTitle} (${username}), người test mở sẵn trang nạp shop.vnggames.com & bảng UID trong game -> tool đối chiếu 2 UID`,
         expected: 'Game load vào #layaCanvas bình thường, mở được tab nạp và UID trong game trùng khớp với ID nhân vật trên trang nạp',
       });
+
+      console.log(`\n====================================================================`);
+      console.log(`[${cfg.gameTitle}] Dang dang nhap bang tai khoan: ${username} (${source})`);
+      console.log(`====================================================================`);
 
       await loginViaHeader(page, username, password);
       await page.goto(`/play/${cfg.slug}`);
 
-      // Xac nhan thanh header choi game (Huong dan nap / Huong dan tan thu / Giftcode) hien thi
       await expect(page.locator('header').getByRole('link', { name: /Hướng dẫn nạp/i }).first()).toBeVisible({
         timeout: 20_000,
       });
-
       const gameIframeEl = page.locator('iframe').first();
       await expect(gameIframeEl).toBeVisible({ timeout: 30_000 });
 
@@ -181,67 +224,124 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Canvas + OCR + Shop
       const canvas = gameFrame.locator('#layaCanvas');
       await expect(canvas).toBeVisible({ timeout: 45_000 });
 
-      // Doi man hinh splash/loading game chay xong
-      await page.waitForTimeout(12_000);
-      await clickCanvasPoints(gameFrame, cfg.enterGameClicks);
+      let matched = false;
+      let shopCharacterId = '';
+      let lastOcrCandidates: string[] = [];
+      let lastClipboard = '';
+      let shopPage: Page | undefined;
 
-      if (mode === 'new_account') {
-        await clickCanvasPoints(gameFrame, cfg.tutorialClicks);
-      }
-
-      // Mo trang thanh toan shop.vnggames.com tu trong game
-      const shopPromise = context.waitForEvent('page', { timeout: 25_000 });
-      await clickCanvasPoints(gameFrame, cfg.openTopupClicks);
-      const shopPage = await shopPromise;
-      await shopPage.waitForURL(/shop\.vnggames\.com/i, { timeout: 20_000 });
-      const shopCharacterId = await extractShopCharacterId(shopPage);
-
-      // Quay lai tab game, mo bang thong tin nhan vat va doc UID bang OCR + Clipboard
-      await page.bringToFront();
-      await clickCanvasPoints(gameFrame, cfg.uidProfileClicks);
-
-      const canvasBox = await canvas.boundingBox();
-      if (!canvasBox) {
-        throw new Error('Khong lay duoc kich thuoc #layaCanvas de chup anh OCR');
-      }
-
-      const fullShotPath = testInfo.outputPath(`uid-profile-${cfg.slug}.png`);
-      await page.screenshot({ path: fullShotPath });
-      await testInfo.attach(`profile-${cfg.slug}`, { path: fullShotPath, contentType: 'image/png' });
-
-      const ocrClip = {
-        x: Math.max(0, Math.round(canvasBox.x + cfg.uidOcrClipOffset.x)),
-        y: Math.max(0, Math.round(canvasBox.y + cfg.uidOcrClipOffset.y)),
-        width: cfg.uidOcrClipOffset.width,
-        height: cfg.uidOcrClipOffset.height,
-      };
-      const ocrCropPath = testInfo.outputPath(`uid-ocr-${cfg.slug}.png`);
-      const ocrResult = await readUidFromCanvasRegion(page, ocrClip, ocrCropPath);
-
-      const clipboardText = await page.evaluate(async () => {
-        try {
-          return await navigator.clipboard.readText();
-        } catch {
-          return '';
+      for (let attempt = 1; attempt <= 5; attempt++) {
+        const signal = await waitForUserReady(page, cfg.gameTitle, cfg.uidHint);
+        if (signal.toLowerCase() === 'fail') {
+          break;
         }
-      });
 
-      const matchedByOcr =
-        ocrResult.candidates.some((c) => c === shopCharacterId || c.includes(shopCharacterId)) ||
-        ocrResult.rawText.replace(/\s+/g, '').includes(shopCharacterId);
-      const matchedByClipboard = clipboardText.includes(shopCharacterId);
+        shopPage = findShopPage(context, cfg.shopPathPattern);
+        if (!shopPage) {
+          console.log(
+            `\n[Canh bao] Chua thay tab trang nap (shop.vnggames.com) dang mo! Hay mo trang nap tu trong game roi thu lai (lan ${attempt}/5).`,
+          );
+          continue;
+        }
+
+        // 1) Doc ID nhan vat tren tab shop.vnggames.com + chup anh bang chung
+        await shopPage.bringToFront();
+        await shopPage.waitForTimeout(400);
+        shopCharacterId = await extractShopCharacterId(shopPage);
+
+        const shopShotPath = testInfo.outputPath(`evidence-shop-${cfg.slug}.png`);
+        await shopPage.screenshot({ path: shopShotPath });
+        await testInfo.attach(`shop-${cfg.slug}`, { path: shopShotPath, contentType: 'image/png' });
+
+        // 2) Quay lai tab game + chup anh bang chung + doc UID bang Clipboard + OCR 3x (crop theo ty le -> fallback toan canvas)
+        await page.bringToFront();
+        await page.waitForTimeout(400);
+
+        const gameShotPath = testInfo.outputPath(`evidence-game-${cfg.slug}.png`);
+        await page.screenshot({ path: gameShotPath });
+        await testInfo.attach(`profile-${cfg.slug}`, { path: gameShotPath, contentType: 'image/png' });
+
+        const browserClipboard = await page
+          .evaluate(async () => {
+            try {
+              return await navigator.clipboard.readText();
+            } catch {
+              return '';
+            }
+          })
+          .catch(() => '');
+        const osClipboard = readWindowsClipboard();
+        lastClipboard = `${browserClipboard} ${osClipboard}`.trim();
+
+        const matchedByClipboard = lastClipboard.includes(shopCharacterId);
+        let matchedByOcr = false;
+        const allOcrCandidates = new Set<string>();
+
+        if (!matchedByClipboard) {
+          const canvasBox = await canvas.boundingBox().catch(() => null);
+          if (canvasBox && canvasBox.width > 50 && canvasBox.height > 50) {
+            // Quet 1: Vung crop theo ty le chinh xac cua tung game (phong to 3x)
+            const targetedClip = {
+              x: Math.max(0, Math.round(canvasBox.x + canvasBox.width * cfg.uidBoxRatio.x)),
+              y: Math.max(0, Math.round(canvasBox.y + canvasBox.height * cfg.uidBoxRatio.y)),
+              width: Math.max(10, Math.round(canvasBox.width * cfg.uidBoxRatio.width)),
+              height: Math.max(10, Math.round(canvasBox.height * cfg.uidBoxRatio.height)),
+            };
+            const targetedPath = testInfo.outputPath(`uid-ocr-crop-${cfg.slug}.png`);
+            const targetedOcr = await readUidFromCanvasRegion(page, targetedClip, targetedPath);
+            targetedOcr.candidates.forEach((c) => allOcrCandidates.add(c));
+            matchedByOcr =
+              targetedOcr.candidates.some((c) => c === shopCharacterId || c.includes(shopCharacterId)) ||
+              targetedOcr.rawText.replace(/\s+/g, '').includes(shopCharacterId);
+
+            // Quet 2 (du phong): Neu vung crop chua khop, quet toan bo khung #layaCanvas
+            if (!matchedByOcr) {
+              const fullCanvasClip = {
+                x: Math.max(0, Math.round(canvasBox.x)),
+                y: Math.max(0, Math.round(canvasBox.y)),
+                width: Math.max(10, Math.round(canvasBox.width)),
+                height: Math.max(10, Math.round(canvasBox.height)),
+              };
+              const fullPath = testInfo.outputPath(`uid-ocr-full-${cfg.slug}.png`);
+              const fullOcr = await readUidFromCanvasRegion(page, fullCanvasClip, fullPath);
+              fullOcr.candidates.forEach((c) => allOcrCandidates.add(c));
+              matchedByOcr =
+                fullOcr.candidates.some((c) => c === shopCharacterId || c.includes(shopCharacterId)) ||
+                fullOcr.rawText.replace(/\s+/g, '').includes(shopCharacterId);
+            }
+          }
+        }
+
+        lastOcrCandidates = Array.from(allOcrCandidates);
+        matched = matchedByClipboard || matchedByOcr;
+
+        console.log(`\n[${cfg.gameTitle}] Ket qua doi chieu UID (lan ${attempt}):`);
+        console.log(`  - Tai khoan:     ${username} (${source})`);
+        console.log(`  - Shop UID:      ${shopCharacterId}`);
+        console.log(`  - OCR Ingame:    [${lastOcrCandidates.join(', ')}]`);
+        console.log(`  - Clipboard:     ${lastClipboard || '(trong)'}`);
+        console.log(`  - Ket luan:      ${matched ? 'TRUNG KHOP (PASS)' : 'CHUA KHOP'}`);
+
+        if (matched) {
+          break;
+        }
+
+        console.log(
+          `\n[Goi y] Neu ban chua mo dung bang UID hoac OCR doc chua ro, hay mo lai bang UID (hoac bam Copy UID trong game) roi bam nut xanh / Enter de thu lai, hoac go "fail" + Enter de ghi nhan FAIL.`,
+        );
+      }
 
       testInfo.annotations.push({
         type: 'uat_note',
-        description: `Acc=${username} (${source}) | Shop ID=${shopCharacterId} | OCR=[${ocrResult.candidates.join(',')}] | Clipboard=${clipboardText}`,
+        description: `Acc=${username} (${source}) | Shop ID=${shopCharacterId} | OCR=[${lastOcrCandidates.join(',')}] | Clipboard=${lastClipboard}`,
       });
 
       expect(
-        matchedByOcr || matchedByClipboard,
-        `UID khong khop! Shop ID=${shopCharacterId}, OCR="${ocrResult.rawText}", Clipboard="${clipboardText}"`,
+        matched,
+        `UID khong khop! Shop ID=${shopCharacterId}, OCR=[${lastOcrCandidates.join(', ')}], Clipboard="${lastClipboard}"`,
       ).toBe(true);
 
-      await shopPage.close().catch(() => undefined);
+      await shopPage?.close().catch(() => undefined);
     });
   }
 });

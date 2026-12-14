@@ -1,20 +1,21 @@
 {
   "name": "gati-qa-automation",
-  "version": "1.0.0",
-  "description": "Playwright daily QA & UAT automation suite for gati.vn with UAT CSV/HTML & Google Sheets reporter",
+  "version": "1.1.0",
+  "description": "Playwright daily QA & UAT automation suite for gati.vn with Excel (.xlsx) embedded-screenshot reporter & Google Sheets sync",
   "scripts": {
-    "test": "playwright test",
-    "test:headed": "playwright test --headed",
-    "test:daily": "playwright test tests/01-portal-mainsite.spec.ts tests/02-login-logout.spec.ts tests/03-topup-portal.spec.ts",
-    "test:ingame": "playwright test tests/05-ingame-uid-sync.spec.ts --headed",
-    "test:otp": "node scripts/run-otp-interactive.mjs",
+    "login": "playwright test tests/01-portal-mainsite.spec.ts tests/02-login-logout.spec.ts tests/03-topup-portal.spec.ts",
+    "otp": "node scripts/run-otp-direct.mjs",
+    "ingame": "node scripts/run-ingame.mjs",
+    "report": "node scripts/open-report.mjs",
+    "all": "node scripts/run-all.mjs",
     "report:html": "playwright show-report",
-    "report:push-gsheet": "node scripts/push-to-gsheet.mjs"
+    "push": "node scripts/push-to-gsheet.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
     "@types/node": "^22.10.0",
     "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
     "tesseract.js": "^7.0.0",
     "typescript": "^5.7.2"
   }

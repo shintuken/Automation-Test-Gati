@@ -10,7 +10,7 @@ import {
   saveLastRegisteredAccount,
 } from '../src/utils/gati-helpers';
 
-const RUN_OTP = process.env.RUN_OTP_TESTS === 'true';
+const SKIP_OTP = process.env.RUN_OTP_TESTS === 'false';
 const OTP_DROP_FILE = path.resolve(process.cwd(), '.otp-code.txt');
 
 let lastRegisteredAccount: RegisterCandidate | null = null;
@@ -127,15 +127,12 @@ async function waitForAndFillOtpIfDropped(
 test.describe.serial('OTP Flows: Đăng Ký Tài Khoản Mới & Quên Mật Khẩu', () => {
   test.setTimeout(360_000);
 
-  test.skip(
-    !RUN_OTP,
-    'Bo qua vi chua xac nhan OTP (chay bang lenh: npm run test:otp de xac nhan truoc khi gui OTP)',
-  );
+  test.skip(SKIP_OTP, 'Bo qua vi RUN_OTP_TESTS=false');
 
   test('TC-OTP-01: Đăng ký mới tài khoản format test<ddmmyy> (+ hậu tố a..h nếu trùng) + OTP SĐT 0389957209', async ({
     page,
   }, testInfo) => {
-    const { candidates, password, phone } = getRegisterAccountInfo();
+    const { candidates, registerPassword, phone } = getRegisterAccountInfo();
 
     await page.goto('/');
     const [popup] = await Promise.all([
@@ -170,17 +167,17 @@ test.describe.serial('OTP Flows: Đăng Ký Tài Khoản Mới & Quên Mật Kh�
       await expect(privacyBtn).toBeHidden({ timeout: 10_000 });
     }
 
-    const chosen = await submitRegisterWithRetry(popup, candidates, password);
+    const chosen = await submitRegisterWithRetry(popup, candidates, registerPassword);
     lastRegisteredAccount = chosen;
     saveLastRegisteredAccount({
       ...chosen,
-      password,
+      password: registerPassword,
       createdAt: new Date().toISOString(),
     });
 
     annotateUat(testInfo, {
       module: 'Đăng Ký - SĐT',
-      action: `Đăng ký tài khoản ${chosen.username}, SĐT ${phone}, nhập OTP, điền tên hiển thị "${chosen.displayName}"`,
+      action: `Đăng ký tài khoản ${chosen.username} (MK đăng ký: ${registerPassword}), SĐT ${phone}, nhập OTP, điền tên hiển thị "${chosen.displayName}"`,
       expected: 'Tạo tài khoản thành công, hoàn tất hồ sơ và quay về gati.vn ở trạng thái đã đăng nhập',
       note: `Account: ${chosen.username} | Phone: ${phone}`,
     });
@@ -239,14 +236,14 @@ test.describe.serial('OTP Flows: Đăng Ký Tài Khoản Mới & Quên Mật Kh�
   });
 
   test('TC-OTP-02: Quên mật khẩu với tài khoản vừa đăng ký + OTP + đăng nhập lại', async ({ page }, testInfo) => {
-    const { username: fallbackUser, password, phone } = getRegisterAccountInfo();
+    const { username: fallbackUser, displayName: fallbackDisplay, resetPassword, phone } = getRegisterAccountInfo();
     const username = loadForgotPassUsername(fallbackUser);
 
     annotateUat(testInfo, {
       module: 'Quên Mật Khẩu',
-      action: `Quên mật khẩu cho ${username} / ${phone}, nhập OTP, đặt lại mật khẩu và đăng nhập lại`,
+      action: `Quên mật khẩu cho ${username} / ${phone}, nhập OTP, đặt lại mật khẩu mới (${resetPassword}) và đăng nhập lại`,
       expected: 'Đổi mật khẩu thành công và đăng nhập lại được vào gati.vn',
-      note: `Account: ${username}`,
+      note: `Account: ${username} | Reset PW: ${resetPassword}`,
     });
 
     await page.goto('/');
@@ -287,17 +284,17 @@ test.describe.serial('OTP Flows: Đăng Ký Tài Khoản Mới & Quên Mật Kh�
 
     await popup.waitForURL(/\/reset-password/, { timeout: 300_000 });
     await popup.waitForLoadState('load');
-    await popup.locator('#newPassword').fill(password);
-    await popup.locator('#confirmPassword').fill(password);
+    await popup.locator('#newPassword').fill(resetPassword);
+    await popup.locator('#confirmPassword').fill(resetPassword);
     await popup.waitForTimeout(300);
     await popup.locator('#resetBtn').click();
 
-    // Quay lai man hinh login va dang nhap kiem tra
+    // Quay lai man hinh login va dang nhap kiem tra bang mat khau moi (thanh123)
     await popup.waitForURL(/\/login/, { timeout: 20_000 });
     await popup.waitForLoadState('load');
     await popup.waitForLoadState('networkidle').catch(() => undefined);
     await popup.locator('#username').fill(username);
-    await popup.locator('#password').fill(password);
+    await popup.locator('#password').fill(resetPassword);
     await popup.waitForTimeout(400);
 
     const closePromise = popup.waitForEvent('close', { timeout: 60_000 });
@@ -306,6 +303,15 @@ test.describe.serial('OTP Flows: Đăng Ký Tài Khoản Mới & Quên Mật Kh�
 
     await expect(page.locator('header').getByRole('button', { name: 'Đăng nhập' })).toHaveCount(0, {
       timeout: 20_000,
+    });
+
+    // Cap nhat lai .last-registered.json voi mat khau moi sau khi doi de cac buoc login/ingame dung dung MK
+    const prevSaved = loadLastRegisteredAccount();
+    saveLastRegisteredAccount({
+      username,
+      displayName: lastRegisteredAccount?.displayName || prevSaved?.displayName || fallbackDisplay,
+      password: resetPassword,
+      createdAt: prevSaved?.createdAt || new Date().toISOString(),
     });
   });
 });
