@@ -17,9 +17,27 @@ function cleanupReadyFile() {
 
 cleanupReadyFile();
 
+const GAME_ALIASES = {
+  '3qpk': 'tam-quoc-phan-cong',
+  tamquoc: 'tam-quoc-phan-cong',
+  'tam-quoc': 'tam-quoc-phan-cong',
+  'tam-quoc-phan-cong': 'tam-quoc-phan-cong',
+  kvpv: 'kiem-vu-phong-van',
+  kiemvu: 'kiem-vu-phong-van',
+  'kiem-vu': 'kiem-vu-phong-van',
+  'kiem-vu-phong-van': 'kiem-vu-phong-van',
+  tmtt: 'than-ma-tu-tien',
+  thanma: 'than-ma-tu-tien',
+  'than-ma': 'than-ma-tu-tien',
+  'than-ma-tu-tien': 'than-ma-tu-tien',
+};
+
+const rawArg = (process.argv[2] || '').trim().toLowerCase();
+const gameFilter = rawArg ? GAME_ALIASES[rawArg] || rawArg : '';
+
 const child = spawn('npx.cmd', ['playwright', 'test', 'tests/05-ingame-uid-sync.spec.ts', '--headed'], {
   stdio: ['ignore', 'inherit', 'inherit'],
-  env: { ...process.env },
+  env: { ...process.env, ...(gameFilter ? { GATI_GAME_FILTER: gameFilter } : {}) },
   shell: true,
 });
 

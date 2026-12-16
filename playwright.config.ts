@@ -4,6 +4,8 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+const { deviceScaleFactor: _deviceScaleFactor, ...desktopEdge } = devices['Desktop Edge'];
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
@@ -32,7 +34,7 @@ export default defineConfig({
   projects: [
     {
       name: 'gati-edge',
-      use: { ...devices['Desktop Edge'], channel: 'msedge', viewport: { width: 1920, height: 1080 } },
+      use: { ...desktopEdge, channel: 'msedge', viewport: { width: 1920, height: 1080 } },
     },
   ],
 });

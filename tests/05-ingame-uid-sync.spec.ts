@@ -7,14 +7,13 @@ import {
   getActiveTestCredentials,
   loginViaHeader,
 } from '../src/utils/gati-helpers';
-import { readUidFromCanvasRegion } from '../src/utils/ocr-helper';
+import { isOcrUidMatch, readUidFromCanvasRegion } from '../src/utils/ocr-helper';
 
 const READY_FILE = path.resolve(process.cwd(), '.ingame-ready.txt');
 
 // Mo cua so Edge full man hinh (maximized) de game hien thi day du, khong bi cat mat phan duoi
 test.use({
   viewport: null,
-  deviceScaleFactor: undefined,
   launchOptions: {
     args: ['--start-maximized'],
   },
@@ -55,8 +54,8 @@ const GAME_CONFIGS: IngameConfig[] = [
     slug: 'than-ma-tu-tien',
     gameTitle: 'Thần Ma Tu Tiên',
     shopPathPattern: /shop\.vnggames\.com\/vn\/game\/tmtt/i,
-    uidHint: 'Bấm Avatar góc trên trái -> mở "Cài Đặt Trò Chơi" (hiển thị Thông tin nhân vật / UID)',
-    uidBoxRatio: { x: 0.32, y: 0.58, width: 0.36, height: 0.2 },
+    uidHint: 'Bấm Avatar góc trên trái -> mở "Cài Đặt Trò Chơi" (có thể bấm "Sao chép thông tin" để đối chiếu 100% qua Clipboard)',
+    uidBoxRatio: { x: 0.32, y: 0.69, width: 0.36, height: 0.08 },
   },
 ];
 
@@ -197,7 +196,12 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
   // Cho phep toi da 15 phut moi game de ban thoai mai thao tac trong game
   test.setTimeout(900_000);
 
-  for (const cfg of GAME_CONFIGS) {
+  const gameFilter = (process.env.GATI_GAME_FILTER || '').trim().toLowerCase();
+  const activeConfigs = gameFilter
+    ? GAME_CONFIGS.filter((c) => c.slug.includes(gameFilter) || c.gameTitle.toLowerCase().includes(gameFilter))
+    : GAME_CONFIGS;
+
+  for (const cfg of activeConfigs) {
     test(`Chơi game & đối chiếu UID nạp: ${cfg.gameTitle}`, async ({ page, context }, testInfo) => {
       const { username, password, source } = getActiveTestCredentials();
 
@@ -225,6 +229,7 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
       await expect(canvas).toBeVisible({ timeout: 45_000 });
 
       let matched = false;
+      let matchModeNote = '';
       let shopCharacterId = '';
       let lastOcrCandidates: string[] = [];
       let lastClipboard = '';
@@ -275,12 +280,13 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
 
         const matchedByClipboard = lastClipboard.includes(shopCharacterId);
         let matchedByOcr = false;
+        matchModeNote = matchedByClipboard ? 'Clipboard (exact)' : '';
         const allOcrCandidates = new Set<string>();
 
         if (!matchedByClipboard) {
           const canvasBox = await canvas.boundingBox().catch(() => null);
           if (canvasBox && canvasBox.width > 50 && canvasBox.height > 50) {
-            // Quet 1: Vung crop theo ty le chinh xac cua tung game (phong to 3x)
+            // Quet 1: Vung crop theo ty le chinh xac cua tung game (ca che do nen sang & nen toi)
             const targetedClip = {
               x: Math.max(0, Math.round(canvasBox.x + canvasBox.width * cfg.uidBoxRatio.x)),
               y: Math.max(0, Math.round(canvasBox.y + canvasBox.height * cfg.uidBoxRatio.y)),
@@ -290,9 +296,14 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
             const targetedPath = testInfo.outputPath(`uid-ocr-crop-${cfg.slug}.png`);
             const targetedOcr = await readUidFromCanvasRegion(page, targetedClip, targetedPath);
             targetedOcr.candidates.forEach((c) => allOcrCandidates.add(c));
-            matchedByOcr =
-              targetedOcr.candidates.some((c) => c === shopCharacterId || c.includes(shopCharacterId)) ||
-              targetedOcr.rawText.replace(/\s+/g, '').includes(shopCharacterId);
+            const targetedMatch = isOcrUidMatch(shopCharacterId, targetedOcr.candidates, targetedOcr.rawText);
+            if (targetedMatch.matched) {
+              matchedByOcr = true;
+              matchModeNote =
+                targetedMatch.mode === 'exact'
+                  ? 'OCR crop (exact)'
+                  : `OCR crop (${targetedMatch.detail}: ${targetedMatch.matchedValue})`;
+            }
 
             // Quet 2 (du phong): Neu vung crop chua khop, quet toan bo khung #layaCanvas
             if (!matchedByOcr) {
@@ -305,9 +316,14 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
               const fullPath = testInfo.outputPath(`uid-ocr-full-${cfg.slug}.png`);
               const fullOcr = await readUidFromCanvasRegion(page, fullCanvasClip, fullPath);
               fullOcr.candidates.forEach((c) => allOcrCandidates.add(c));
-              matchedByOcr =
-                fullOcr.candidates.some((c) => c === shopCharacterId || c.includes(shopCharacterId)) ||
-                fullOcr.rawText.replace(/\s+/g, '').includes(shopCharacterId);
+              const fullMatch = isOcrUidMatch(shopCharacterId, fullOcr.candidates, fullOcr.rawText);
+              if (fullMatch.matched) {
+                matchedByOcr = true;
+                matchModeNote =
+                  fullMatch.mode === 'exact'
+                    ? 'OCR full (exact)'
+                    : `OCR full (${fullMatch.detail}: ${fullMatch.matchedValue})`;
+              }
             }
           }
         }
@@ -320,7 +336,7 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
         console.log(`  - Shop UID:      ${shopCharacterId}`);
         console.log(`  - OCR Ingame:    [${lastOcrCandidates.join(', ')}]`);
         console.log(`  - Clipboard:     ${lastClipboard || '(trong)'}`);
-        console.log(`  - Ket luan:      ${matched ? 'TRUNG KHOP (PASS)' : 'CHUA KHOP'}`);
+        console.log(`  - Ket luan:      ${matched ? `TRUNG KHOP - ${matchModeNote} (PASS)` : 'CHUA KHOP'}`);
 
         if (matched) {
           break;
@@ -333,7 +349,7 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
 
       testInfo.annotations.push({
         type: 'uat_note',
-        description: `Acc=${username} (${source}) | Shop ID=${shopCharacterId} | OCR=[${lastOcrCandidates.join(',')}] | Clipboard=${lastClipboard}`,
+        description: `Acc=${username} (${source}) | Shop ID=${shopCharacterId} | Match=${matchModeNote || 'FAIL'} | OCR=[${lastOcrCandidates.join(',')}] | Clipboard=${lastClipboard}`,
       });
 
       expect(
