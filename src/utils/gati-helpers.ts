@@ -1,4 +1,4 @@
-import { expect, Page, TestInfo } from '@playwright/test';
+import { expect, Locator, Page, TestInfo } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 
@@ -150,6 +150,131 @@ export function getRegisterAccountInfo(): {
     phone,
     candidates,
   };
+}
+
+export function getDeleteAccountInfo(): {
+  username: string;
+  displayName: string;
+  password: string;
+  phone: string;
+  candidates: RegisterCandidate[];
+} {
+  const dateSuffix = getDateSuffix();
+  const baseUser = `test${dateSuffix}delacc`;
+  const baseDisplay = `test ${dateSuffix} delacc`;
+  const password = process.env.GATI_REGISTER_PASSWORD?.trim() || 'thanh1234';
+  const phone = process.env.GATI_OTP_PHONE?.trim() || '0389957209';
+
+  const retrySuffixes = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+  const candidates: RegisterCandidate[] = [{ username: baseUser, displayName: baseDisplay }];
+  for (const suffix of retrySuffixes) {
+    candidates.push({
+      username: `${baseUser}${suffix}`,
+      displayName: `${baseDisplay}${suffix}`,
+    });
+  }
+
+  return {
+    username: baseUser,
+    displayName: baseDisplay,
+    password,
+    phone,
+    candidates,
+  };
+}
+
+/**
+ * Chon nam va ngay trong Radix / react-day-picker popover cua gati.vn
+ */
+export async function pickDateInRadixCalendar(
+  page: Page,
+  trigger: Locator,
+  targetYear?: string,
+  targetDay?: string,
+): Promise<void> {
+  await trigger.click();
+  const pop = page.locator('[data-slot="popover-content"]').last();
+  await expect(pop).toBeVisible({ timeout: 8_000 });
+
+  if (targetYear) {
+    const yearBtn = pop.locator('button').filter({ hasText: /^\d{4}$/ }).first();
+    if ((await yearBtn.count()) > 0) {
+      const currentYear = (await yearBtn.innerText()).trim();
+      if (currentYear !== targetYear) {
+        await yearBtn.click();
+        await page.waitForTimeout(300);
+        const targetYearBtn = pop.getByRole('button', { name: targetYear, exact: true }).first();
+        if ((await targetYearBtn.count()) > 0) {
+          await targetYearBtn.scrollIntoViewIfNeeded().catch(() => undefined);
+          await targetYearBtn.click();
+        } else {
+          const txtYear = pop.getByText(targetYear, { exact: true }).first();
+          await txtYear.scrollIntoViewIfNeeded().catch(() => undefined);
+          await txtYear.click();
+        }
+        await page.waitForTimeout(300);
+      }
+    }
+  }
+
+  const dayBtn = targetDay
+    ? pop.locator('table td button').filter({ hasText: new RegExp(`^${targetDay}$`) }).first()
+    : pop.locator('table td:not(.rdp-selected) button').filter({ hasText: /^\d+$/ }).first();
+  await expect(dayBtn).toBeVisible({ timeout: 5_000 });
+  await dayBtn.click();
+  await page.waitForTimeout(250);
+}
+
+/**
+ * Cho nguoi dung nhap ma OTP 6 so vao o input don tren gati.vn (hoac qua file .otp-code.txt / env OTP_CODE)
+ */
+export async function waitForSingleOtpInput(
+  page: Page,
+  inputLocator: Locator,
+  isDoneFn: () => Promise<boolean>,
+  label: string,
+  onFilled?: () => Promise<void>,
+): Promise<void> {
+  const otpDropFile = path.resolve(process.cwd(), '.otp-code.txt');
+  if (fs.existsSync(otpDropFile)) {
+    fs.unlinkSync(otpDropFile);
+  }
+
+  const presetOtp = (process.env.OTP_CODE || '').trim();
+  if (/^\d{6}$/.test(presetOtp)) {
+    await inputLocator.fill(presetOtp);
+    if (onFilled) await onFilled();
+    return;
+  }
+
+  console.log(`\n[${label}] Dang cho ma OTP 6 so (nhap truc tiep tren cua so Edge hoac gui qua .otp-code.txt)...`);
+  const deadline = Date.now() + 300_000;
+  while (Date.now() < deadline) {
+    if (await isDoneFn()) {
+      return;
+    }
+
+    if (fs.existsSync(otpDropFile)) {
+      const code = fs.readFileSync(otpDropFile, 'utf8').trim();
+      fs.unlinkSync(otpDropFile);
+      if (/^\d{6}$/.test(code)) {
+        await inputLocator.fill(code);
+        if (onFilled) await onFilled();
+        return;
+      }
+    }
+
+    const currentVal = await inputLocator.inputValue().catch(() => '');
+    if (/^\d{6}$/.test(currentVal.trim())) {
+      if (onFilled) await onFilled();
+      await page.waitForTimeout(400);
+      if (await isDoneFn()) return;
+    }
+
+    await page.waitForTimeout(500);
+  }
+
+  throw new Error(`[${label}] Qua thoi gian cho OTP (300s).`);
 }
 
 /**

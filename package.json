@@ -5,6 +5,8 @@
   "scripts": {
     "login": "playwright test tests/01-portal-mainsite.spec.ts tests/02-login-logout.spec.ts tests/03-topup-portal.spec.ts",
     "otp": "node scripts/run-otp-direct.mjs",
+    "profile": "node scripts/run-profile.mjs",
+    "social": "node scripts/run-social.mjs",
     "ingame": "node scripts/run-ingame.mjs",
     "ingame:3qpk": "node scripts/run-ingame.mjs 3qpk",
     "ingame:kvpv": "node scripts/run-ingame.mjs kvpv",

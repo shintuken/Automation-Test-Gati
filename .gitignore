@@ -7,3 +7,4 @@ reports/
 .otp-code.txt
 .last-registered.json
 .ingame-ready.txt
+.social-signal.txt
