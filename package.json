@@ -14,7 +14,11 @@
     "report": "node scripts/open-report.mjs",
     "all": "node scripts/run-all.mjs",
     "report:html": "playwright show-report",
-    "push": "node scripts/push-to-gsheet.mjs"
+    "push": "node scripts/push-to-gsheet.mjs",
+    "v2:smoke": "playwright test tests/v2/",
+    "help": "node scripts/help.mjs",
+    "/help": "node scripts/help.mjs",
+    "quicklogin": "node scripts/quick-login.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
