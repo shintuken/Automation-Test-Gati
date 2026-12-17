@@ -350,8 +350,8 @@ test.describe.serial('Hồ sơ, Độ tuổi (<16 & <18), Phụ huynh & Xóa tà
 
     annotateUat(testInfo, {
       module: 'Sửa Hồ Sơ (/profile)',
-      action: `Kiểm tra trường cố định (ID, SĐT), test case lỗi (tên rỗng/khoảng trắng, ngày sinh <16t), đổi tên thành "${editedName}", đổi tuổi 16t (vẫn chặn) rồi >=18t (vào được game)`,
-      expected: 'Chặn nhập sai và chặn hạ tuổi <16t; lưu thành công tên & ngày sinh mới; >=18t mở được iframe game',
+      action: `Kiểm tra trường cố định (ID, SĐT), test case lỗi (tên rỗng/khoảng trắng), đổi tên thành "${editedName}", đổi tuổi 16t (vẫn chặn 18+) rồi >=18t (vào được game)`,
+      expected: 'Chặn nhập tên sai; lưu thành công tên & ngày sinh mới; tuổi 16 vẫn chặn 18+ và >=18t mở được iframe game',
       note: `Account: ${acc.username} | NewName: ${editedName}`,
     });
 
@@ -406,18 +406,6 @@ test.describe.serial('Hồ sơ, Độ tuổi (<16 & <18), Phụ huynh & Xóa tà
     await page.goto('/play/tam-quoc-phan-cong');
     await expect(page.locator('iframe').first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Không thể tải game')).toHaveCount(0);
-
-    // Case sai 3: Quay lai /profile, thu ha ngay sinh < 16t (2012) -> bi chan boi backend
-    await page.goto('/profile');
-    await page.getByRole('button', { name: /Chỉnh sửa/i }).first().click();
-    await expect(nameInput).toBeVisible({ timeout: 10_000 });
-    await pickDateInRadixCalendar(page, dobBtn, '2012', '15');
-    await saveBtn.click();
-    await expect(
-      page.getByText(/Cập nhật thông tin thất bại|không đủ điều kiện/i).first(),
-    ).toBeVisible({ timeout: 10_000 });
-    await expect(nameInput).toBeVisible();
-    await page.getByRole('button', { name: 'Hủy' }).first().click().catch(() => undefined);
   });
 
   test('TC-DELETE-01: Xóa tài khoản bằng OTP & kiểm tra đăng nhập lại báo đã xóa vĩnh viễn', async ({

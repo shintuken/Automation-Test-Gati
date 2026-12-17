@@ -222,11 +222,12 @@ test.describe('Ingame Play & Đối chiếu UID Trang Nạp (Human-in-the-loop)'
         timeout: 20_000,
       });
       const gameIframeEl = page.locator('iframe').first();
-      await expect(gameIframeEl).toBeVisible({ timeout: 30_000 });
+      console.log(`[${cfg.gameTitle}] Dang cho server game tai khung game & #layaCanvas (toi da 120s)...`);
+      await expect(gameIframeEl).toBeVisible({ timeout: 60_000 });
 
       const gameFrame = page.frameLocator('iframe').first();
       const canvas = gameFrame.locator('#layaCanvas');
-      await expect(canvas).toBeVisible({ timeout: 45_000 });
+      await expect(canvas).toBeVisible({ timeout: 120_000 });
 
       let matched = false;
       let matchModeNote = '';

@@ -31,12 +31,25 @@ function levenshteinDistance(a: string, b: string): number {
   return dp[n];
 }
 
+function digitsLooseEqual(a: string, b: string): boolean {
+  if (a === b) return true;
+  return (a === '7' && b === '1') || (a === '1' && b === '7');
+}
+
+function sameEdgePattern(shopEdge: string, candEdge: string): boolean {
+  if (shopEdge.length !== candEdge.length) return false;
+  for (let i = 0; i < shopEdge.length; i++) {
+    if (!digitsLooseEqual(shopEdge[i], candEdge[i])) return false;
+  }
+  return true;
+}
+
 /**
  * So khop UID tu Shop voi ket qua OCR:
  * 1) Uu tien khop chinh xac 100% (exact).
  * 2) Neu UID dai (>= 10 so) va font game qua nho khien Tesseract nham/nuot vai ky tu (VD: 7 <-> 1),
  *    cho phep khop fuzzy-ocr khi:
- *    - 4 so dau & 2 so cuoi khop 100% (tranh nhan nham tai khoan ke nhau ...45 vs ...46)
+ *    - 4 so dau & 2 so cuoi khop (cho phep rieng cap nham kinh dien 7 <-> 1 cua font manh, van chan sai so khac)
  *    - Do dai chenh khong qua 2 ky tu
  *    - Khoang cach Levenshtein <= 25% do dai UID (tuong dong >= 75%)
  */
@@ -61,7 +74,12 @@ export function isOcrUidMatch(shopId: string, candidates: string[], rawText: str
 
     for (const cand of candidates) {
       if (Math.abs(cand.length - cleanShop.length) > 2) continue;
-      if (!cand.startsWith(prefix) || !cand.endsWith(suffix)) continue;
+      if (
+        !sameEdgePattern(prefix, cand.slice(0, 4)) ||
+        !sameEdgePattern(suffix, cand.slice(-2))
+      ) {
+        continue;
+      }
 
       const dist = levenshteinDistance(cleanShop, cand);
       if (dist <= maxDist && dist < bestDist) {
@@ -189,7 +207,9 @@ export async function readUidFromCanvasRegion(
     path: saveScreenshotPath,
   });
 
-  const enhancedBuffer = await enhanceImageForOcr(page, rawBuffer, clip ? 3 : 2);
+  const isSmallCrop = Boolean(clip && clip.width <= 1200 && clip.height <= 320);
+
+  const enhancedBuffer = await enhanceImageForOcr(page, rawBuffer, isSmallCrop ? 3 : 1);
   if (saveScreenshotPath) {
     const enhPath = saveScreenshotPath.replace(/\.png$/i, '-ocr3x.png');
     fs.writeFileSync(enhPath, enhancedBuffer);
@@ -211,8 +231,8 @@ export async function readUidFromCanvasRegion(
     const pass2 = await worker.recognize(enhancedBuffer);
     texts.push((pass2.data.text || '').trim());
 
-    // Pass 3 & 4: Nen toi / chu trang (binarize -> chu den tren nen trang, phong to 4x)
-    if (clip) {
+    // Pass 3 & 4: Chi chay tren vung crop nho (1 dong UID) — KHONG chay PSM.SINGLE_LINE 4x tren anh toan man hinh
+    if (isSmallCrop) {
       for (const thresh of [180, 190, 200]) {
         const darkBgBuf = await enhanceLightTextOnDarkBg(page, rawBuffer, 4, thresh);
         if (saveScreenshotPath && thresh === 190) {
